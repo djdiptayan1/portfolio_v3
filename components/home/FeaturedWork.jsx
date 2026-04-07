@@ -39,9 +39,6 @@ const FeaturedWork = ({ projects = [], loading = false }) => {
                                                 <span className="opacity-20 font-serif text-2xl italic">No Preview</span>
                                             </div>
                                         )}
-                                        <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center ${darkMode ? 'bg-black/40' : 'bg-white/40'}`}>
-                                            <span className={`px-4 py-2 bg-white text-black text-xs font-bold uppercase tracking-widest`}>View Details</span>
-                                        </div>
                                     </div>
                                     <div className="p-6">
                                         <h3 className={`text-xl font-medium font-serif mb-2 ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>{project.title}</h3>

@@ -8,6 +8,7 @@ import Badge from './ui/Badge';
 const ProjectModal = ({ project, isOpen, onClose }) => {
     const { darkMode } = useTheme();
     const [mounted, setMounted] = useState(false);
+    const [zoomedImage, setZoomedImage] = useState(null);
 
     // Ensure component is mounted before creating portal (client-side only)
     useEffect(() => {
@@ -26,18 +27,47 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
         };
     }, [isOpen]);
 
-    // Handle escape key
+    // Handle keyboard navigation
     useEffect(() => {
-        const handleEscape = (e) => {
-            if (e.key === 'Escape') onClose();
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setZoomedImage(prev => {
+                    if (prev) return null;
+                    onClose();
+                    return prev;
+                });
+            } else if (e.key === 'ArrowLeft') {
+                setZoomedImage(prev => {
+                    if (!project?.images) return prev;
+                    const idx = project.images.indexOf(prev);
+                    if (idx > 0) return project.images[idx - 1];
+                    return prev;
+                });
+            } else if (e.key === 'ArrowRight') {
+                setZoomedImage(prev => {
+                    if (!project?.images) return prev;
+                    const idx = project.images.indexOf(prev);
+                    if (idx !== -1 && idx < project.images.length - 1) return project.images[idx + 1];
+                    return prev;
+                });
+            }
         };
         if (isOpen) {
-            window.addEventListener('keydown', handleEscape);
+            window.addEventListener('keydown', handleKeyDown);
         }
-        return () => window.removeEventListener('keydown', handleEscape);
-    }, [isOpen, onClose]);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose, project]);
+
+    // Reset zoom state when modal closes
+    useEffect(() => {
+        if (!isOpen) setZoomedImage(null);
+    }, [isOpen]);
 
     if (!isOpen || !project || !mounted) return null;
+
+    const galleryIndex = project.images ? project.images.indexOf(zoomedImage) : -1;
+    const hasPrev = galleryIndex > 0;
+    const hasNext = galleryIndex !== -1 && galleryIndex < project.images.length - 1;
 
     const modalContent = (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -90,12 +120,22 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                     {/* Hero Image */}
                     <div className="relative h-64 sm:h-80 w-full bg-stone-100 dark:bg-stone-800">
                         {project.coverImage ? (
-                            <Image
-                                src={project.coverImage}
-                                alt={project.title}
-                                fill
-                                className="object-cover"
-                            />
+                            <div
+                                className="relative w-full h-full cursor-zoom-in group"
+                                onClick={() => setZoomedImage(project.coverImage)}
+                            >
+                                <Image
+                                    src={project.coverImage}
+                                    alt={project.title}
+                                    fill
+                                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                />
+                                {/* <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                                    <span className="opacity-0 group-hover:opacity-100 bg-white/90 text-black px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                                        Click to Expand
+                                    </span>
+                                </div> */}
+                            </div>
                         ) : (
                             <div className="flex items-center justify-center h-full opacity-20">
                                 <span className="text-4xl font-serif italic">No Image</span>
@@ -103,16 +143,18 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                         )}
 
                         {/* Floating Links */}
-                        <div className="absolute bottom-4 right-4 flex gap-2">
+                        <div className="absolute bottom-4 right-4 flex gap-2 pointer-events-none">
                             {project.github && (
                                 <a href={project.github} target="_blank" rel="noopener noreferrer"
-                                    className="p-2 bg-white/90 backdrop-blur text-black rounded-full shadow-lg hover:scale-110 transition-transform">
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="p-2 bg-white/90 backdrop-blur text-black rounded-full shadow-lg hover:scale-110 transition-transform pointer-events-auto">
                                     <Github size={20} />
                                 </a>
                             )}
                             {project.website && (
                                 <a href={project.website} target="_blank" rel="noopener noreferrer"
-                                    className="p-2 bg-black/90 backdrop-blur text-white rounded-full shadow-lg hover:scale-110 transition-transform">
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="p-2 bg-black/90 backdrop-blur text-white rounded-full shadow-lg hover:scale-110 transition-transform pointer-events-auto">
                                     <ExternalLink size={20} />
                                 </a>
                             )}
@@ -285,13 +327,22 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {project.images.map((img, idx) => (
-                                        <div key={idx} className="relative h-48 rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800">
+                                        <div
+                                            key={idx}
+                                            className="relative h-48 rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-800 cursor-zoom-in group"
+                                            onClick={() => setZoomedImage(img)}
+                                        >
                                             <Image
                                                 src={img}
                                                 alt={`${project.title} screenshot ${idx + 1}`}
                                                 fill
-                                                className="object-cover hover:scale-105 transition-transform duration-500"
+                                                className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
+                                            {/* <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                                                <span className="opacity-0 group-hover:opacity-100 bg-white/90 text-black px-4 py-2 rounded-full text-[10px] font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                                                    Expand View
+                                                </span>
+                                            </div> */}
                                         </div>
                                     ))}
                                 </div>
@@ -300,6 +351,69 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                     </div>
                 </div>
             </div>
+
+            {/* Lightbox / Zoom Overlay */}
+            <div
+                className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md transition-opacity duration-300 ${zoomedImage ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                    }`}
+                onClick={() => setZoomedImage(null)}
+            >
+                <button
+                    className="absolute top-6 right-6 z-[110] p-3 text-white/50 hover:text-white bg-black/20 hover:bg-white/10 rounded-full transition-all hover:scale-110"
+                    onClick={(e) => { e.stopPropagation(); setZoomedImage(null); }}
+                    aria-label="Close zoomed image"
+                >
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                {hasPrev && (
+                    <button
+                        className="absolute left-4 sm:left-8 z-[110] p-3 text-white/50 hover:text-white bg-black/20 hover:bg-white/10 rounded-full transition-all hover:scale-110"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setZoomedImage(project.images[galleryIndex - 1]);
+                        }}
+                        aria-label="Previous image"
+                    >
+                        <svg className="w-8 h-8 sm:w-10 sm:h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                )}
+
+                {hasNext && (
+                    <button
+                        className="absolute right-4 sm:right-8 z-[110] p-3 text-white/50 hover:text-white bg-black/20 hover:bg-white/10 rounded-full transition-all hover:scale-110"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setZoomedImage(project.images[galleryIndex + 1]);
+                        }}
+                        aria-label="Next image"
+                    >
+                        <svg className="w-8 h-8 sm:w-10 sm:h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                )}
+
+                <div
+                    className={`relative w-[95vw] h-[90vh] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${zoomedImage ? 'scale-100' : 'scale-95'
+                        }`}
+                >
+                    {zoomedImage && (
+                        <Image
+                            src={zoomedImage}
+                            alt="Expanded view"
+                            fill
+                            className="object-contain"
+                            sizes="100vw"
+                        />
+                    )}
+                </div>
+            </div>
+
         </div>
     );
 
