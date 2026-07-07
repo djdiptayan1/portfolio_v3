@@ -2,20 +2,34 @@ import React, { useState } from 'react';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import PaperCard from '../../components/ui/PaperCard';
+import { API_BASE } from '../../lib/api';
 
 export default function Contact() {
     const { darkMode } = useTheme();
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-    const [status, setStatus] = useState('idle'); // idle, submitting, success
+    const [status, setStatus] = useState('idle'); // idle, submitting, success, error
+    const [error, setError] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setStatus('submitting');
-        // Simulate network request
-        setTimeout(() => {
+        setError('');
+        try {
+            const res = await fetch(`${API_BASE}/contact`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || 'Failed to send message');
+            }
             setStatus('success');
             setFormData({ name: '', email: '', message: '' });
-        }, 1500);
+        } catch (err) {
+            setError(err.message || 'Something went wrong. Please try again.');
+            setStatus('error');
+        }
     };
 
     const handleChange = (e) => {
@@ -106,6 +120,10 @@ export default function Contact() {
                                 placeholder="Tell me about your project..."
                             />
                         </div>
+
+                        {status === 'error' && (
+                            <p className="text-sm text-red-500">{error}</p>
+                        )}
 
                         <div className="pt-4 flex justify-end">
                             <button
