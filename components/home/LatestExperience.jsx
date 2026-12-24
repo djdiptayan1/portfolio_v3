@@ -38,7 +38,7 @@ const LatestExperience = ({ experiences = [] }) => {
                     <MapPin size={14} className="opacity-50" />
                     {latest.company}
                 </div>
-                <p className={`text-lg leading-relaxed font-light ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
+                <p className={`text-lg leading-relaxed font-light whitespace-pre-line ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
                     {latest.description}
                 </p>
             </div>
