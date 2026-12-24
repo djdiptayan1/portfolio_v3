@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Globe, Camera, Coffee, MessageCircle } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
-import PaperCard from '../ui/PaperCard';
+import Section from '../ui/Section';
 
-// To show a photo, put it in public/photos and set e.g. photo: '/photos/travel.jpg'.
+// To show a photo on hover or tap, put it in public/photos and set e.g. photo: '/photos/travel.jpg'.
 const INTERESTS = [
     { title: 'Traveller', text: 'Exploring new cultures', Icon: Globe, photo: '' },
     { title: 'Photographer', text: 'Capturing moments', Icon: Camera, photo: '' },
@@ -11,39 +10,41 @@ const INTERESTS = [
     { title: 'Connector', text: 'Talking to people', Icon: MessageCircle, photo: '' },
 ];
 
+const tile = 'reveal group relative flex aspect-square flex-col justify-end overflow-clip rounded-xl border border-stone-900/10 bg-white p-4 text-left md:p-5 dark:border-white/10 dark:bg-[#1b1b1b]';
+
 const AboutSection = () => {
-    const { darkMode } = useTheme();
+    const [open, setOpen] = useState('');
 
     return (
-        <section className="py-16 md:py-24 space-y-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Bio Card - Spans 2 columns */}
-                <PaperCard className="md:col-span-2 p-8 md:p-10 flex flex-col justify-center">
-                    <h2 className={`font-serif text-3xl italic mb-6 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
-                        Beyond the Code
-                    </h2>
-                    <div className={`h-1 w-12 mb-6 ${darkMode ? 'bg-stone-700' : 'bg-stone-300'}`}></div>
-                    <p className={`text-lg leading-relaxed ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                        I travel, shoot photos, eat everything and talk to strangers.
-                        It&apos;s how I learn what people actually need.
-                    </p>
-                </PaperCard>
-
-                {/* Interest Cards */}
-                {INTERESTS.map(({ title, text, Icon, photo }) => (
-                    <PaperCard key={title} className="flex flex-col items-center justify-center text-center">
-                        {photo && <img src={photo} alt={title} className="w-full h-40 object-cover" />}
-                        <div className="p-6 flex flex-col items-center gap-4">
-                            {!photo && <Icon size={24} />}
-                            <div>
-                                <h3 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>{title}</h3>
-                                <p className={`text-xs mt-1 ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{text}</p>
-                            </div>
-                        </div>
-                    </PaperCard>
-                ))}
+        <Section title="Beyond the code">
+            <p className="-mt-4 mb-8 max-w-xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">
+                I travel, shoot photos, eat everything and talk to strangers. It’s how I learn what people actually need.
+            </p>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {INTERESTS.map(({ title, text, Icon, photo }) => {
+                    const shown = open === title;
+                    const content = (
+                        <>
+                            {photo && (
+                                <img src={photo} alt="" loading="lazy" width="600" height="600"
+                                    className={`absolute inset-0 h-full w-full object-cover brightness-[0.55] transition-opacity duration-200 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100 ${shown ? 'opacity-100' : 'opacity-0'}`} />
+                            )}
+                            <Icon size={28} aria-hidden="true" className="relative mb-auto" />
+                            <h3 className={`relative font-serif text-2xl font-semibold ${shown ? 'text-white' : ''}`}>{title}</h3>
+                            <p className={`relative text-sm ${shown ? 'text-white' : 'text-stone-600 dark:text-stone-400'}`}>{text}</p>
+                        </>
+                    );
+                    return photo ? (
+                        <button key={title} type="button" aria-pressed={shown} onClick={() => setOpen(shown ? '' : title)}
+                            className={`press ${tile} [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:[&_p]:text-white`}>
+                            {content}
+                        </button>
+                    ) : (
+                        <div key={title} className={tile}>{content}</div>
+                    );
+                })}
             </div>
-        </section>
+        </Section>
     );
 };
 

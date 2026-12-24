@@ -23,7 +23,7 @@ export default function SEO({ title, description, image, article }) {
                 images: [
                     {
                         url: image || defaultImage,
-                        width: 630,
+                        width: 1200,
                         height: 630,
                         alt: title || 'Diptayan Jash Portfolio',
                     },

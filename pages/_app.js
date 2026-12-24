@@ -17,7 +17,7 @@ export default function App({ Component, pageProps }) {
           images: [
             {
               url: 'https://www.djdiptayan.in/og.jpg',
-              width: 630,
+              width: 1200,
               height: 630,
               alt: 'Diptayan Jash Portfolio',
             },

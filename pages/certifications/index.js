@@ -15,7 +15,7 @@ export default function Certifications({ certifications }) {
             <h1 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Certifications</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {certifications.map((cert) => (
-                    <PaperCard key={cert._id} hoverEffect={true} className="p-6 flex gap-6 items-start">
+                    <PaperCard key={cert._id} className="p-6 flex gap-6 items-start">
                         {cert.image && (
                             <Image
                                 src={cert.image}

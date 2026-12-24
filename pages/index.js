@@ -1,6 +1,6 @@
 import React from 'react';
-import { useTheme } from '../context/ThemeContext';
-import HeroSection from '../components/home/HeroSection';
+import Link from 'next/link';
+import HeroSection, { primaryButton } from '../components/home/HeroSection';
 import ClientWork, { CLIENTS } from '../components/home/ClientWork';
 import ServicesSection, { SERVICES } from '../components/home/ServicesSection';
 import AboutSection from '../components/home/AboutSection';
@@ -16,19 +16,16 @@ const JSON_LD = {
   '@type': 'ProfessionalService',
   name: 'Diptayan Jash',
   url: 'https://www.djdiptayan.in',
-  image: 'https://www.djdiptayan.in/og.jpg',
+  image: 'https://www.djdiptayan.in/portrait.jpg',
   email: EMAIL,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   founder: { '@type': 'Person', name: 'Diptayan Jash', jobTitle: 'Full-stack developer' },
   makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
 };
 
-export default function Home({ skills, projects, experiences, resumeUrl }) {
-  const { darkMode } = useTheme();
-  const otherProjects = projects.filter((p) => !CLIENTS.some((c) => c.slug === p.slug));
-
+export default function Home({ skills, projects, experiences }) {
   return (
-    <div className="max-w-4xl mx-auto animate-fade-in">
+    <div>
       <SEO
         title="Freelance Full-Stack Developer in Bengaluru"
         description="Diptayan Jash builds business websites, web apps, MVPs and iOS apps. Freelance full-stack developer based in Bengaluru."
@@ -36,39 +33,36 @@ export default function Home({ skills, projects, experiences, resumeUrl }) {
       <Head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </Head>
-      <HeroSection resumeUrl={resumeUrl} />
+      <HeroSection />
       <ClientWork projects={projects} />
       <ServicesSection />
-      <FeaturedWork projects={otherProjects} />
+      <FeaturedWork projects={projects} />
       <LatestExperience experiences={experiences} />
       <AboutSection />
-      <p className={`pb-8 text-sm leading-relaxed ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-        <strong>Tools I use:</strong> {skills.map((s) => s.name).join(', ')}
+      <p className="max-w-3xl leading-relaxed text-stone-600 dark:text-stone-400">
+        <strong className="text-stone-900 dark:text-stone-100">Tools I use:</strong> {skills.map((s) => s.name).join(', ')}
       </p>
-      <div className={`w-full h-px ${darkMode ? 'bg-white/10' : 'bg-stone-200'}`}></div>
+      <section className="reveal mt-20 flex flex-col items-start gap-6 border-t border-stone-900/10 pt-16 dark:border-white/10">
+        <h2 className="font-serif text-4xl font-semibold tracking-tight md:text-6xl">Have a project in mind?</h2>
+        <Link href="/contact" className={primaryButton}>Start a project</Link>
+      </section>
     </div>
   );
 }
 
 export async function getStaticProps() {
   // Fetch data from API - backend returns sorted data with featured items first
-  const [skills, projects, experiences, socials] = await Promise.all([
+  const [skills, projects, experiences] = await Promise.all([
     fetchFromApi('/skills'),
     fetchFromApi('/projects'),
-    fetchFromApi('/experiences'),
-    fetchFromApi('/socials')
+    fetchFromApi('/experiences')
   ]);
-
-  // Extract resume URL from socials
-  const resumeSocial = socials.find(s => s.name?.toLowerCase() === 'resume');
-  const resumeUrl = resumeSocial?.url;
 
   return {
     props: {
       skills: skills || [],
       projects: projects || [],
-      experiences: experiences || [],
-      resumeUrl
+      experiences: experiences || []
     },
     revalidate: 60
   };

@@ -1,19 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
-import { Github, ExternalLink } from 'lucide-react';
+import { Github, ExternalLink, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import Badge from './ui/Badge';
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
     const { darkMode } = useTheme();
-    const [mounted, setMounted] = useState(false);
     const [zoomedImage, setZoomedImage] = useState(null);
-
-    // Ensure component is mounted before creating portal (client-side only)
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     // Prevent scrolling when modal is open
     useEffect(() => {
@@ -58,12 +51,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [isOpen, onClose, project]);
 
-    // Reset zoom state when modal closes
-    useEffect(() => {
-        if (!isOpen) setZoomedImage(null);
-    }, [isOpen]);
-
-    if (!isOpen || !project || !mounted) return null;
+    if (!isOpen || !project || typeof document === 'undefined') return null;
 
     const galleryIndex = project.images ? project.images.indexOf(zoomedImage) : -1;
     const hasPrev = galleryIndex > 0;
@@ -88,35 +76,19 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                     }
                 `}
                 onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-label={project.title}
             >
-                {/* macOS Title Bar */}
-                <div className={`
-                    h-11 px-4 flex items-center justify-between shrink-0 border-b backdrop-blur-xl z-10
-                    ${darkMode ? 'bg-white/5 border-white/5' : 'bg-white/40 border-black/5'}
-                `}>
-                    <div className="flex gap-2 group">
-                        <button
-                            onClick={onClose}
-                            className="w-3 h-3 rounded-full bg-[#ff5f57] border border-[#e0443e] flex items-center justify-center hover:brightness-90 transition-all"
-                            aria-label="Close"
-                        >
-                            <span className="opacity-0 group-hover:opacity-100 text-[8px] font-bold text-[#5c0002]">✕</span>
-                        </button>
-                        <div className="w-3 h-3 rounded-full bg-[#febc2e] border border-[#d89e24] flex items-center justify-center">
-                            <span className="opacity-0 group-hover:opacity-100 text-[8px] font-bold text-[#995700]">−</span>
-                        </div>
-                        <div className="w-3 h-3 rounded-full bg-[#28c840] border border-[#1aab29] flex items-center justify-center">
-                            <span className="opacity-0 group-hover:opacity-100 text-[8px] font-bold text-[#006500]">＋</span>
-                        </div>
-                    </div>
-                    <div className={`text-xs font-medium tracking-wide opacity-80 ${darkMode ? 'text-stone-300' : 'text-stone-600'}`}>
-                        {project.title}
-                    </div>
-                    <div className="w-14" /> {/* Spacer for centering title */}
+                <div className={`flex h-14 shrink-0 items-center justify-between gap-4 border-b pl-6 pr-2 ${darkMode ? 'border-white/10' : 'border-black/10'}`}>
+                    <p className="truncate text-sm font-medium">{project.title}</p>
+                    <button type="button" autoFocus onClick={onClose} aria-label="Close" className="press flex size-11 shrink-0 items-center justify-center rounded-lg">
+                        <X size={20} aria-hidden="true" />
+                    </button>
                 </div>
 
                 {/* Content Scrollable Area */}
-                <div className="overflow-y-auto flex-1 custom-scrollbar">
+                <div className="overflow-y-auto overscroll-contain flex-1 custom-scrollbar">
                     {/* Hero Image */}
                     <div className="relative h-64 sm:h-80 w-full bg-stone-100 dark:bg-stone-800">
                         {project.coverImage ? (
@@ -177,14 +149,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
 
                             <h2 className={`text-3xl sm:text-4xl font-serif mb-4 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>
                                 {project.title}
-                            </h2>
-
-                            {/* <div className="flex flex-wrap gap-2">
-                                {project.technologies?.map((tech, idx) => (
-                                    <Badge key={idx}>{tech}</Badge>
-                                ))}
-                            </div> */}
-                        </div>
+                            </h2>                        </div>
 
                         {/* Main Content Grid */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

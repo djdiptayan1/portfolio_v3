@@ -1,52 +1,38 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, FileText, MessageCircle } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import Image from 'next/image';
+import AsciiLake from '../art/AsciiLake';
 import { whatsappUrl } from '../../lib/contact';
 
-const HeroSection = ({ resumeUrl }) => {
-    const { darkMode } = useTheme();
-    const primary = `flex items-center gap-2 px-8 py-3 transition-colors text-sm uppercase tracking-widest font-bold ${darkMode
-        ? 'bg-stone-100 text-stone-900 hover:bg-white'
-        : 'bg-stone-900 text-white hover:bg-black'}`;
-    const secondary = `flex items-center gap-2 px-8 py-3 border transition-colors text-sm uppercase tracking-widest font-bold ${darkMode
-        ? 'border-stone-700 text-stone-300 hover:border-stone-500'
-        : 'border-stone-300 text-stone-600 hover:border-stone-900'}`;
+export const primaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-black dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white';
+export const secondaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg border border-stone-900/25 px-6 font-medium hover:border-stone-900 dark:border-white/25 dark:hover:border-white';
 
-    return (
-        <section className="space-y-8 md:space-y-10 py-12 md:py-20 border-b border-dashed border-stone-300/30">
-            <div className="space-y-6">
-                <p className={`text-xl font-serif italic ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                    Diptayan Jash · Full-stack developer
-                </p>
-                <h1 className={`text-4xl md:text-6xl font-serif font-medium tracking-tight leading-tight ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>
-                    I build websites and web apps that help your business get work done.
+const HeroSection = () => (
+    <section className="pt-10 md:pt-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+                <p className="mb-5 font-mono text-sm text-accent dark:text-accent-light">Available for freelance projects</p>
+                <h1 translate="no" className="font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">
+                    Diptayan<br /> Jash
                 </h1>
-                <p className={`text-lg md:text-xl font-light leading-relaxed max-w-2xl ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                    Based in Bengaluru. From idea to live product, including design, backend and deployment.
-                    Available for freelance projects.
+                <p className="mt-8 max-w-xl text-xl leading-relaxed text-stone-700 md:text-2xl dark:text-stone-300">
+                    Full-stack developer in Bengaluru. I build websites, web apps and iOS apps that help your business get work done.
                 </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                    {whatsappUrl ? (
+                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>Message me on WhatsApp</a>
+                    ) : (
+                        <Link href="/contact" className={primaryButton}>Start a project</Link>
+                    )}
+                    <a href="#client-work" className={secondaryButton}>See client work</a>
+                </div>
             </div>
-
-            <div className="flex flex-wrap gap-4">
-                {whatsappUrl ? (
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={primary}>
-                        Message me on WhatsApp <MessageCircle size={16} />
-                    </a>
-                ) : (
-                    <Link href="/contact" className={primary}>
-                        Start a project <ArrowRight size={16} />
-                    </Link>
-                )}
-                <a href="#client-work" className={secondary}>See client work</a>
-                {resumeUrl && (
-                    <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className={secondary}>
-                        Resume <FileText size={16} />
-                    </a>
-                )}
+            <div className="relative aspect-[4/5] w-full max-w-md overflow-clip rounded-2xl lg:col-span-5 lg:max-w-none">
+                <Image src="/portrait.jpg" alt="Diptayan Jash" fill priority sizes="(max-width: 1024px) 100vw, 440px" className="object-cover" />
             </div>
-        </section>
-    );
-};
+        </div>
+        <AsciiLake />
+    </section>
+);
 
 export default HeroSection;

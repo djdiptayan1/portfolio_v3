@@ -13,6 +13,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Certifications page is hidden for now; delete this entry to bring it back.
+      { source: '/certifications', destination: '/', permanent: false },
       {
         source: '/getrecap',
         destination: "https://apps.apple.com/in/app/recap-every-memory-matters/id6743312643",
