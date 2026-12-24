@@ -9,7 +9,8 @@ export const primaryButton = 'press inline-flex h-12 items-center justify-center
 export const secondaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg border border-stone-900/25 px-6 font-medium hover:border-stone-900 dark:border-white/25 dark:hover:border-white';
 
 const HeroSection = () => (
-    <section className="pt-10 md:pt-16">
+    // 5rem is the space Layout leaves for the navbar.
+    <section className="flex min-h-[calc(100svh-5rem)] flex-col pt-10 md:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-8">
                 <h1 translate="no" className="away font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">

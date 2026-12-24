@@ -20,15 +20,17 @@ const noise = (x, seed) => {
 };
 const pick = (chars, n) => chars[Math.floor(hash(n) * chars.length)];
 
-function draw(ctx, { cols, rows, cw, lh, colors, time, shift }) {
+// `scene` rows hold the sky and mountains; any rows past that only make the water deeper.
+function draw(ctx, { cols, rows, scene, cw, lh, colors, time, shift }) {
     ctx.clearRect(0, 0, cols * cw, rows * lh);
-    const horizon = Math.floor(rows * HORIZON);
+    const horizon = Math.floor(scene * HORIZON);
+    const water = rows - horizon;
     const tops = RIDGES.map((r) => Array.from({ length: cols }, (_, c) => {
         const x = (c + shift.x * r.depth) / r.scale;
         const h = noise(x, r.seed) * 0.75 + noise(x * 3, r.seed + 7) * 0.25;
-        return Math.floor(rows * (r.base - h * r.height) + shift.y * r.depth);
+        return Math.floor(scene * (r.base - h * r.height) + shift.y * r.depth);
     }));
-    const sun = { c: cols * 0.72 + shift.x * 0.1, r: rows * 0.22 + shift.y * -1.5, size: rows * 0.17 };
+    const sun = { c: cols * 0.72 + shift.x * 0.1, r: scene * 0.22 + shift.y * -1.5, size: scene * 0.17 };
 
     // What occupies a sky cell, nearest layer first.
     const sky = (c, r) => {
@@ -61,10 +63,10 @@ function draw(ctx, { cols, rows, cw, lh, colors, time, shift }) {
             } else {
                 const depth = r - horizon;
                 const wave = Math.round(Math.sin(depth * 1.3 + time * 1.6 + c * 0.11) * (1 + depth * 0.12));
-                const mirrored = sky(Math.min(cols - 1, Math.max(0, c + wave)), Math.max(0, horizon - 1 - depth * 2));
+                const mirrored = sky(Math.min(cols - 1, Math.max(0, c + wave)), Math.max(0, horizon - 1 - Math.round((depth * horizon) / water)));
                 // Broken, uneven dashes that fade with distance from the shore.
                 const ripple = Math.sin(c * 0.23 - time * 1.1 + hash(depth) * 40) + Math.sin(c * 0.071 + time * 0.6 + depth * 4.3);
-                const fade = hash(c * 7.1 + depth * 53.9) > depth * 0.09;
+                const fade = hash(c * 7.1 + depth * 53.9) > (depth / water) * 0.55;
                 if (mirrored && mirrored[0] !== 'star' && ripple > -0.2 && fade) {
                     cell = [mirrored[0] === 'sun' ? 'sun' : 'water', ripple > 0.9 ? '=' : '-'];
                 } else if (ripple > 1.5) {
@@ -116,7 +118,8 @@ const AsciiLake = () => {
             ctx.textBaseline = 'top';
             const cw = ctx.measureText('M').width;
             const lh = size * 1.15;
-            grid = { cols: Math.ceil(width / cw), rows: Math.ceil(height / lh), cw, lh };
+            const rows = Math.ceil(height / lh);
+            grid = { cols: Math.ceil(width / cw), rows, scene: Math.min(rows, Math.ceil((width < 640 ? 192 : 256) / lh)), cw, lh };
             render();
         };
         const tick = (now) => {
@@ -146,8 +149,8 @@ const AsciiLake = () => {
     }, [darkMode, motionChanges]);
 
     return (
-        <div className="relative left-1/2 w-screen -translate-x-1/2">
-            <canvas ref={ref} aria-hidden="true" className="block h-48 w-full md:h-64" />
+        <div className="relative left-1/2 min-h-48 w-screen flex-1 -translate-x-1/2 md:min-h-64">
+            <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />
         </div>
     );
 };
