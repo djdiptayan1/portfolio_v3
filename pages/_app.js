@@ -1,3 +1,4 @@
+import { OG_IMAGE } from '../lib/images';
 import "@/styles/globals.css";
 import { ThemeProvider } from "../context/ThemeContext";
 import Layout from "../components/Layout";
@@ -16,7 +17,7 @@ export default function App({ Component, pageProps }) {
           site_name: 'Diptayan Jash Portfolio',
           images: [
             {
-              url: 'https://www.djdiptayan.in/og.jpg',
+              url: OG_IMAGE,
               width: 1200,
               height: 630,
               alt: 'Diptayan Jash Portfolio',

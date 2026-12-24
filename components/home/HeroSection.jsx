@@ -1,19 +1,20 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PORTRAIT } from '../../lib/images';
 import AsciiLake from '../art/AsciiLake';
 import { whatsappUrl } from '../../lib/contact';
 
-export const primaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-black dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white';
+export const primaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg bg-accent-light px-6 font-medium text-[#141413] hover:bg-[#e58c6d]';
 export const secondaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg border border-stone-900/25 px-6 font-medium hover:border-stone-900 dark:border-white/25 dark:hover:border-white';
 
 const HeroSection = () => (
     <section className="pt-10 md:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-8">
                 <p className="mb-5 font-mono text-sm text-accent dark:text-accent-light">Available for freelance projects</p>
-                <h1 translate="no" className="font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">
-                    Diptayan<br /> Jash
+                <h1 translate="no" className="away font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">
+                    Diptayan<br /> <span className="text-accent dark:text-accent-light">Jash</span>
                 </h1>
                 <p className="mt-8 max-w-xl text-xl leading-relaxed text-stone-700 md:text-2xl dark:text-stone-300">
                     Full-stack developer in Bengaluru. I build websites, web apps and iOS apps that help your business get work done.
@@ -27,8 +28,8 @@ const HeroSection = () => (
                     <a href="#client-work" className={secondaryButton}>See client work</a>
                 </div>
             </div>
-            <div className="relative aspect-[4/5] w-full max-w-md overflow-clip rounded-2xl lg:col-span-5 lg:max-w-none">
-                <Image src="/portrait.jpg" alt="Diptayan Jash" fill priority sizes="(max-width: 1024px) 100vw, 440px" className="object-cover" />
+            <div className="rise relative aspect-[4/5] w-52 overflow-clip rounded-2xl sm:w-64 lg:col-span-4 lg:w-72 lg:justify-self-end">
+                <Image src={PORTRAIT} unoptimized alt="Diptayan Jash" fill priority className="object-cover" />
             </div>
         </div>
         <AsciiLake />

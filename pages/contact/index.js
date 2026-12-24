@@ -42,7 +42,7 @@ export default function Contact() {
         <div className="grid gap-12 pb-16 pt-12 md:pt-20 lg:grid-cols-12">
             <SEO title="Contact" description="Tell me about your website, web app or iOS project. Freelance developer in Bengaluru." />
             <div className="lg:col-span-5">
-                <h1 className="mb-6 font-serif text-5xl font-semibold tracking-tight md:text-6xl">Tell me about your project</h1>
+                <h1 className="away mb-6 font-serif text-5xl font-semibold tracking-tight md:text-6xl">Tell me about your project</h1>
                 <p className="mb-6 text-lg leading-relaxed text-stone-600 dark:text-stone-400">
                     What you need, who it is for and when you need it.
                 </p>

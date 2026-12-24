@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
 // Decorative ASCII mountain lake. Each layer moves by its own `depth` on scroll and pointer.
 const PALETTE = {
-    dark: { star: '#57534e', sun: '#f08a4b', far: '#57534e', mid: '#8a827c', near: '#e7e5e4', water: '#7c93a6' },
-    light: { star: '#a8a29e', sun: '#c2521d', far: '#a8a29e', mid: '#78716c', near: '#1c1917', water: '#4f6b80' },
+    dark: { star: '#57534e', sun: '#d97757', far: '#57534e', mid: '#8a827c', near: '#e7e5e4', water: '#7c93a6' },
+    light: { star: '#a8a29e', sun: '#a94f2f', far: '#a8a29e', mid: '#78716c', near: '#1c1917', water: '#4f6b80' },
 };
 const RIDGES = [
     { key: 'far', chars: '.', base: 0.46, height: 0.38, scale: 10, depth: 0.35, seed: 3, fill: 0.22 },
@@ -85,9 +85,7 @@ function draw(ctx, { cols, rows, cw, lh, colors, time, shift }) {
 const AsciiLake = () => {
     const { darkMode } = useTheme();
     const ref = useRef(null);
-    const [paused, setPaused] = useState(false);
-    // Refs, so pausing freezes the current frame instead of restarting the effect.
-    const pausedRef = useRef(false);
+    // A ref, so a theme change keeps the current frame instead of restarting the water.
     const timeRef = useRef(4);
 
     useEffect(() => {
@@ -120,7 +118,7 @@ const AsciiLake = () => {
         const tick = (now) => {
             frame = requestAnimationFrame(tick);
             if (!visible || now - last < 50) return; // 20 fps is enough for text
-            timeRef.current += pausedRef.current ? 0 : 0.05;
+            timeRef.current += 0.05;
             last = now;
             render();
         };
@@ -145,10 +143,6 @@ const AsciiLake = () => {
     return (
         <div className="relative left-1/2 w-screen -translate-x-1/2">
             <canvas ref={ref} aria-hidden="true" className="block h-72 w-full md:h-[26rem]" />
-            <button type="button" onClick={() => { pausedRef.current = !paused; setPaused(!paused); }}
-                className="press absolute bottom-3 right-4 rounded-md border border-stone-400/40 bg-[#fdfbf7]/80 px-3 py-1.5 font-mono text-xs text-stone-700 backdrop-blur motion-reduce:hidden dark:bg-[#121212]/80 dark:text-stone-300">
-                {paused ? 'Play water' : 'Pause water'}
-            </button>
         </div>
     );
 };

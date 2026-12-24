@@ -11,11 +11,11 @@ const FeaturedWork = ({ projects = [] }) => {
     return (
         <Section title="Other projects" href="/projects" linkText="All projects">
             <div className="grid gap-6 md:grid-cols-3">
-                {picks.map((project) => (
-                    <Link key={project._id} href="/projects" className="press reveal block rounded-xl">
+                {picks.map((project, i) => (
+                    <Link key={project._id} href="/projects" className={`press block rounded-xl ${i === 1 ? 'rise' : 'reveal'}`}>
                         <PaperCard className="h-full">
                             <div className="aspect-[16/10] overflow-clip">
-                                <img src={project.coverImage} alt="" width="1440" height="900" loading="lazy" className="drift h-full w-full object-cover" />
+                                <img src={project.coverImage} alt="" width="1440" height="900" loading="lazy" className="h-full w-full object-cover object-top" />
                             </div>
                             <div className="p-5">
                                 <h3 className="mb-2 font-serif text-xl font-semibold">{project.title}</h3>

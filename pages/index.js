@@ -7,6 +7,7 @@ import AboutSection from '../components/home/AboutSection';
 import FeaturedWork from '../components/home/FeaturedWork';
 import LatestExperience from '../components/home/LatestExperience';
 import { fetchFromApi } from '../lib/api';
+import { PORTRAIT } from '../lib/images';
 import { EMAIL } from '../lib/contact';
 import Head from 'next/head';
 import SEO from '../components/SEO';
@@ -16,7 +17,7 @@ const JSON_LD = {
   '@type': 'ProfessionalService',
   name: 'Diptayan Jash',
   url: 'https://www.djdiptayan.in',
-  image: 'https://www.djdiptayan.in/portrait.jpg',
+  image: PORTRAIT,
   email: EMAIL,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   founder: { '@type': 'Person', name: 'Diptayan Jash', jobTitle: 'Full-stack developer' },
@@ -34,6 +35,13 @@ export default function Home({ skills, projects, experiences }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </Head>
       <HeroSection />
+      <div aria-hidden="true" className="relative left-1/2 w-screen -translate-x-1/2 overflow-clip border-y border-stone-900/10 py-6 dark:border-white/10">
+        <p className="band w-max whitespace-nowrap font-serif text-5xl font-semibold italic md:text-7xl">
+          {Array(3).fill(SERVICES.map((s) => s.title)).flat().map((title, i) => (
+            <span key={i}>{title}<span className="mx-6 not-italic text-accent dark:text-accent-light">✳</span></span>
+          ))}
+        </p>
+      </div>
       <ClientWork projects={projects} />
       <ServicesSection />
       <FeaturedWork projects={projects} />

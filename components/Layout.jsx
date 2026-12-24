@@ -8,7 +8,7 @@ const Layout = ({ children }) => (
             Skip to content
         </a>
         <Navbar />
-        <main id="main" className="mx-auto min-h-screen max-w-6xl px-6 pt-16">
+        <main id="main" className="mx-auto min-h-screen max-w-6xl px-6 pt-20">
             {children}
         </main>
         <Footer />

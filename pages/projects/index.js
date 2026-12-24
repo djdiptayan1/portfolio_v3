@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import PaperCard from '../../components/ui/PaperCard';
 import { fetchFromApi } from '../../lib/api';
@@ -9,9 +9,9 @@ import { secondaryButton } from '../../components/home/HeroSection';
 
 const FIRST = 9;
 
-function ProjectCard({ project, onOpen }) {
+function ProjectCard({ project, onOpen, index }) {
     return (
-        <PaperCard className="group reveal flex h-full flex-col">
+        <PaperCard className={`group flex h-full flex-col ${index % 3 === 1 ? 'rise' : 'reveal'}`}>
             {project.coverImage ? (
                 <div className="relative aspect-[16/10] overflow-clip">
                     <Image src={project.coverImage} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
@@ -42,9 +42,6 @@ function ProjectCard({ project, onOpen }) {
 export default function Projects({ projects }) {
     const [selected, setSelected] = useState(null);
     const [all, setAll] = useState(false);
-    const opener = useRef(null);
-    const open = (project) => { opener.current = document.activeElement; setSelected(project); };
-    const close = () => { setSelected(null); opener.current?.focus(); };
     const clients = CLIENTS.map((c) => projects.find((p) => p.slug === c.slug)).filter(Boolean);
     // Projects with a screenshot first; the API order is kept within each group.
     const others = projects.filter((p) => !clients.includes(p)).sort((a, b) => !a.coverImage - !b.coverImage);
@@ -53,21 +50,21 @@ export default function Projects({ projects }) {
     return (
         <div className="pb-16 pt-12 md:pt-20">
             <SEO title="Projects" description="Client work and projects by Diptayan Jash: websites, web apps, iOS apps and developer tools." />
-            <h1 className="mb-12 font-serif text-5xl font-semibold tracking-tight md:text-7xl">Projects</h1>
+            <h1 className="away mb-12 font-serif text-5xl font-semibold tracking-tight md:text-7xl">Projects</h1>
             <h2 className="mb-6 font-serif text-3xl font-semibold">Client work</h2>
             <div className={grid}>
-                {clients.map((p) => <ProjectCard key={p._id} project={p} onOpen={open} />)}
+                {clients.map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
             </div>
             <h2 className="mb-6 mt-20 font-serif text-3xl font-semibold">Everything else</h2>
             <div className={grid}>
-                {(all ? others : others.slice(0, FIRST)).map((p) => <ProjectCard key={p._id} project={p} onOpen={open} />)}
+                {(all ? others : others.slice(0, FIRST)).map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
             </div>
             {!all && others.length > FIRST && (
                 <button type="button" onClick={() => setAll(true)} className={`${secondaryButton} mt-10`}>
                     Show all {others.length} projects
                 </button>
             )}
-            {selected && <ProjectModal key={selected._id} project={selected} isOpen onClose={close} />}
+            {selected && <ProjectModal key={selected._id} project={selected} onClose={() => setSelected(null)} />}
         </div>
     );
 }

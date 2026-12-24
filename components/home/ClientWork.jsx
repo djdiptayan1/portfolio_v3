@@ -31,11 +31,11 @@ const ClientWork = ({ projects = [] }) => (
                 const project = projects.find((p) => p.slug === client.slug);
                 const lead = i === 0;
                 return (
-                    <PaperCard key={client.slug} className={`reveal flex flex-col ${lead ? 'md:col-span-2 md:grid md:grid-cols-12' : ''}`}>
+                    <PaperCard key={client.slug} className={`flex flex-col ${lead ? 'reveal md:col-span-2 md:grid md:grid-cols-12' : i === 2 ? 'rise' : 'reveal'}`}>
                         {project?.coverImage && (
                             <div className={`aspect-[16/10] overflow-clip ${lead ? 'md:col-span-8' : ''}`}>
                                 <img src={project.coverImage} alt={`${client.name} website`} width="1440" height="900" loading="lazy"
-                                    className="drift h-full w-full object-cover object-top" />
+                                    className="h-full w-full object-cover object-top" />
                             </div>
                         )}
                         <div className={`flex grow flex-col gap-3 p-6 ${lead ? 'md:col-span-4 md:justify-end md:p-8' : ''}`}>

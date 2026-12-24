@@ -10,8 +10,8 @@ export const SERVICES = [
 const ServicesSection = () => (
     <Section id="services" title="Services" href="/contact" linkText="Tell me about your project">
         <div className="grid gap-8 md:grid-cols-3">
-            {SERVICES.map((service) => (
-                <div key={service.title} className="reveal border-t-2 border-stone-900 pt-5 dark:border-stone-100">
+            {SERVICES.map((service, i) => (
+                <div key={service.title} className={`border-t-2 border-accent-light pt-5 ${i === 1 ? 'rise' : 'reveal'}`}>
                     <h3 className="mb-3 font-serif text-2xl font-semibold">{service.title}</h3>
                     <p className="leading-relaxed text-stone-600 dark:text-stone-400">{service.text}</p>
                 </div>
