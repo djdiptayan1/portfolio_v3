@@ -1,4 +1,3 @@
-import { OG_IMAGE } from '../lib/images';
 import { NextSeo } from 'next-seo';
 import { useRouter } from 'next/router';
 
@@ -9,7 +8,7 @@ export default function SEO({ title, description, image, article }) {
 
     const defaultTitle = 'Diptayan Jash | Freelance Full-Stack Developer';
     const defaultDescription = 'Freelance full-stack developer in Bengaluru building websites, web apps, MVPs and iOS apps.';
-    const defaultImage = OG_IMAGE;
+    const defaultImage = `${siteUrl}/og.jpg`;
 
     return (
         <NextSeo

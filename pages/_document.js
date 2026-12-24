@@ -1,4 +1,3 @@
-import { icon } from '../lib/images';
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
@@ -13,9 +12,9 @@ export default function Document() {
         <meta name="rating" content="General" />
 
         {/* Favicon */}
-        <link rel="shortcut icon" href={icon(48)} />
-        <link rel="icon" href={icon(48)} />
-        <link rel="apple-touch-icon" href={icon(180)} />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
         {/* Google Fonts Preconnect */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

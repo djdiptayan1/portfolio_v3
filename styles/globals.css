@@ -45,10 +45,6 @@ h1, h2 { text-wrap: balance; }
       animation-timeline: scroll();
       animation-range: 0 700px;
     }
-    .progress {
-      animation: progress linear both;
-      animation-timeline: scroll();
-    }
     .band {
       animation: band linear both;
       animation-timeline: view();
@@ -59,7 +55,6 @@ h1, h2 { text-wrap: balance; }
 @keyframes rise { from { translate: 0 2.5rem; } to { translate: 0 -2.5rem; } }
 @keyframes slide { from { opacity: 0.2; translate: -3rem 0; } }
 @keyframes away { to { translate: 0 1.5rem; opacity: 0.25; } }
-@keyframes progress { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes band { from { translate: 0 0; } to { translate: -35% 0; } }
 
 /* Project dialog */

@@ -11,7 +11,7 @@ const LINKS = [
     { name: 'Contact', path: '/contact' },
 ];
 
-// Floating terminal-style bar with a scroll progress line.
+// Floating terminal-style bar.
 const Navbar = () => {
     const { darkMode, toggleTheme } = useTheme();
     const { pathname } = useRouter();
@@ -60,7 +60,6 @@ const Navbar = () => {
                         ))}
                     </div>
                 )}
-                <span aria-hidden="true" className="progress absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent-light" />
             </div>
         </header>
     );

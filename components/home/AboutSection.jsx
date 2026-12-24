@@ -26,7 +26,6 @@ const AboutSection = () => {
         <Section title="Beyond the code">
             <p className="-mt-4 mb-8 max-w-xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">
                 I travel, shoot photos, eat everything and talk to strangers. It’s how I learn what people actually need.
-                <span className="mt-1 block font-mono text-sm text-accent dark:text-accent-light">Hover or tap a card.</span>
             </p>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {INTERESTS.map(({ title, text, Icon, photos }) => {
