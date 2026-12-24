@@ -1,55 +1,25 @@
 import "@/styles/globals.css";
+import Head from 'next/head';
+import { Crimson_Text, Inter } from 'next/font/google';
 import { ThemeProvider } from "../context/ThemeContext";
 import Layout from "../components/Layout";
-import { DefaultSeo } from 'next-seo';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const crimson = Crimson_Text({ subsets: ['latin'], weight: ['400', '600', '700'], style: ['normal', 'italic'], variable: '--font-crimson' });
 
 export default function App({ Component, pageProps }) {
   return (
     <ThemeProvider>
-      <DefaultSeo
-        title="Diptayan Jash | Freelance Full-Stack Developer"
-        description="Freelance full-stack developer in Bengaluru building websites, web apps, MVPs and iOS apps."
-        openGraph={{
-          type: 'website',
-          locale: 'en_US',
-          url: 'https://www.djdiptayan.in/',
-          site_name: 'Diptayan Jash Portfolio',
-          images: [
-            {
-              url: 'https://www.djdiptayan.in/og.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Diptayan Jash Portfolio',
-            },
-          ],
-        }}
-        twitter={{
-          handle: '@diptayan_jash',
-          site: '@diptayan_jash',
-          cardType: 'summary_large_image',
-        }}
-        additionalMetaTags={[
-          {
-            name: 'keywords',
-            content: 'Diptayan Jash, Diptayan, Web Developer, Portfolio, React Developer, Next.js Developer, Software Engineer, Frontend Developer, Backend Developer, Full Stack Developer',
-          },
-          {
-            name: 'author',
-            content: 'Diptayan Jash',
-          },
-          {
-            name: 'viewport',
-            content: 'width=device-width, initial-scale=1',
-          },
-          {
-            name: 'theme-color',
-            content: '#000000'
-          }
-        ]}
-      />
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Diptayan Jash" />
+        <meta name="theme-color" content="#1f1e1d" />
+      </Head>
+      <div className={`${inter.variable} ${crimson.variable}`}>
+        <Layout socials={pageProps.socials}>
+          <Component {...pageProps} />
+        </Layout>
+      </div>
     </ThemeProvider>
   );
 }

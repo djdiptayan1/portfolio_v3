@@ -12,12 +12,12 @@ const HeroSection = () => (
     <section className="pt-10 md:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-8">
-                <p className="mb-5 font-mono text-sm text-accent dark:text-accent-light">Available for freelance projects</p>
+                <p className="mb-5 font-mono text-sm text-accent dark:text-accent-light">Freelance full-stack and AI developer. Available for projects.</p>
                 <h1 translate="no" className="away font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">
                     Diptayan<br /> <span className="text-accent dark:text-accent-light">Jash</span>
                 </h1>
                 <p className="mt-8 max-w-xl text-xl leading-relaxed text-stone-700 md:text-2xl dark:text-stone-300">
-                    Full-stack developer in Bengaluru. I build websites, web apps and iOS apps that help your business get work done.
+                    Full-stack developer in Bengaluru. I build websites, web apps, iOS apps and AI features that help your business get work done.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                     {whatsappUrl ? (

@@ -1,16 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { fetchFromApi } from '../../lib/api';
+import React from 'react';
 import { EMAIL } from '../../lib/contact';
 
 const LABELS = { github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', resume: 'Resume' };
 
-const Footer = () => {
-    const [socials, setSocials] = useState([]);
-
-    useEffect(() => {
-        fetchFromApi('/socials').then((data) => setSocials(data || []));
-    }, []);
-
+// socials come from each page's getStaticProps, so the links are in the server HTML.
+const Footer = ({ socials = [] }) => {
     const link = 'text-sm text-stone-600 hover:text-stone-950 hover:underline underline-offset-4 dark:text-stone-400 dark:hover:text-white';
 
     return (

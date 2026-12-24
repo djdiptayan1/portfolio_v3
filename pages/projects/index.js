@@ -14,7 +14,7 @@ function ProjectCard({ project, onOpen, index }) {
         <PaperCard className={`group flex h-full flex-col ${index % 3 === 1 ? 'rise' : 'reveal'}`}>
             {project.coverImage ? (
                 <div className="relative aspect-[16/10] overflow-clip">
-                    <Image src={project.coverImage} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
+                    <Image src={project.coverImage} alt={`${project.title} screenshot`} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
                 </div>
             ) : (
                 <div aria-hidden="true" translate="no" className="flex aspect-[16/10] items-center justify-center bg-stone-100 p-6 text-center font-mono text-lg dark:bg-white/5">
@@ -49,7 +49,7 @@ export default function Projects({ projects }) {
 
     return (
         <div className="pb-16 pt-12 md:pt-20">
-            <SEO title="Projects" description="Client work and projects by Diptayan Jash: websites, web apps, iOS apps and developer tools." />
+            <SEO title="AI, Web and iOS Projects | Diptayan Jash" description="Projects by Diptayan Jash: a RAG document platform, an AI grading benchmark, iOS apps, web apps and websites, with live links and source code." />
             <h1 className="away mb-12 font-serif text-5xl font-semibold tracking-tight md:text-7xl">Projects</h1>
             <h2 className="mb-6 font-serif text-3xl font-semibold">Client work</h2>
             <div className={grid}>
@@ -57,7 +57,12 @@ export default function Projects({ projects }) {
             </div>
             <h2 className="mb-6 mt-20 font-serif text-3xl font-semibold">Everything else</h2>
             <div className={grid}>
-                {(all ? others : others.slice(0, FIRST)).map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
+                {/* All are in the HTML for search engines; the extra ones are only hidden. */}
+                {others.map((p, i) => (
+                    <div key={p._id} className={!all && i >= FIRST ? 'hidden' : 'contents'}>
+                        <ProjectCard index={i} project={p} onOpen={setSelected} />
+                    </div>
+                ))}
             </div>
             {!all && others.length > FIRST && (
                 <button type="button" onClick={() => setAll(true)} className={`${secondaryButton} mt-10`}>
@@ -71,9 +76,9 @@ export default function Projects({ projects }) {
 
 export async function getStaticProps() {
     // Backend already returns projects sorted with featured first
-    const projects = await fetchFromApi('/projects');
+    const [projects, socials] = await Promise.all([fetchFromApi('/projects'), fetchFromApi('/socials')]);
     return {
-        props: { projects: projects || [] },
+        props: { projects, socials },
         revalidate: 60
     };
 }

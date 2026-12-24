@@ -12,27 +12,32 @@ import { EMAIL } from '../lib/contact';
 import Head from 'next/head';
 import SEO from '../components/SEO';
 
-const JSON_LD = {
+const SITE = 'https://www.djdiptayan.in';
+const jsonLd = (socials) => ({
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Diptayan Jash',
-  url: 'https://www.djdiptayan.in',
-  image: PORTRAIT,
-  email: EMAIL,
-  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-  founder: { '@type': 'Person', name: 'Diptayan Jash', jobTitle: 'Full-stack developer' },
-  makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
-};
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE, name: 'Diptayan Jash', publisher: { '@id': `${SITE}/#person` } },
+    {
+      '@type': 'Person', '@id': `${SITE}/#person`, name: 'Diptayan Jash', url: SITE, image: PORTRAIT, email: EMAIL,
+      jobTitle: 'Full-stack developer',
+      worksFor: { '@type': 'Organization', name: 'Kalvium', url: 'https://kalvium.com' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+      knowsAbout: ['Full-stack web development', 'LLM integration', 'Retrieval-augmented generation', 'iOS development', 'Next.js', 'SwiftUI'],
+      sameAs: socials.filter((s) => s.name !== 'resume').map((s) => s.url),
+      makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+    },
+  ],
+});
 
-export default function Home({ skills, projects, experiences }) {
+export default function Home({ skills, projects, experiences, socials }) {
   return (
     <div>
       <SEO
-        title="Freelance Full-Stack Developer in Bengaluru"
-        description="Diptayan Jash builds business websites, web apps, MVPs and iOS apps. Freelance full-stack developer based in Bengaluru."
+        title="Diptayan Jash | Freelance Full-Stack & AI Developer, Bengaluru"
+        description="Freelance full-stack developer in Bengaluru. I build websites, web apps, MVPs, iOS apps and LLM features. See my work and tell me about your project."
       />
       <Head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(socials)) }} />
       </Head>
       <HeroSection />
       <ClientWork projects={projects} />
@@ -52,17 +57,19 @@ export default function Home({ skills, projects, experiences }) {
 
 export async function getStaticProps() {
   // Fetch data from API - backend returns sorted data with featured items first
-  const [skills, projects, experiences] = await Promise.all([
+  const [skills, projects, experiences, socials] = await Promise.all([
     fetchFromApi('/skills'),
     fetchFromApi('/projects'),
-    fetchFromApi('/experiences')
+    fetchFromApi('/experiences'),
+    fetchFromApi('/socials')
   ]);
 
   return {
     props: {
       skills: skills || [],
       projects: projects || [],
-      experiences: experiences || []
+      experiences: experiences || [],
+      socials
     },
     revalidate: 60
   };
