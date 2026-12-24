@@ -19,10 +19,12 @@ const Navbar = () => {
     const icon = 'press flex size-10 items-center justify-center rounded-full hover:bg-stone-900/8 dark:hover:bg-white/10';
 
     return (
-        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3">
+        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+            {/* A tap anywhere outside closes the menu. */}
+            {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 md:hidden" />}
             <div className="relative mx-auto max-w-4xl overflow-clip rounded-[1.75rem] border border-stone-900/12 bg-[#faf9f5]/80 font-mono text-sm shadow-lg shadow-stone-900/8 backdrop-blur-xl dark:border-white/12 dark:bg-[#2a2927]/80 dark:shadow-black/40">
                 <nav aria-label="Main" className="flex h-14 items-center justify-between gap-2 pl-5 pr-2">
-                    <Link href="/" translate="no" className="group whitespace-nowrap font-semibold">
+                    <Link href="/" translate="no" onClick={() => setOpen(false)} className="group whitespace-nowrap font-semibold">
                         <span aria-hidden="true" className="mr-2 inline-block text-accent transition-transform duration-200 group-hover:translate-x-1 dark:text-accent-light">&gt;_</span>
                         diptayan
                     </Link>
@@ -41,7 +43,7 @@ const Navbar = () => {
                         <button type="button" onClick={toggleTheme} className={icon} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
                             {darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
                         </button>
-                        <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}
+                        <Link href="/contact" onClick={() => setOpen(false)} aria-current={pathname === '/contact' ? 'page' : undefined}
                             className="press whitespace-nowrap rounded-full bg-accent-light px-4 py-2 font-semibold text-[#141413] hover:bg-[#e58c6d]">
                             Hire me
                         </Link>

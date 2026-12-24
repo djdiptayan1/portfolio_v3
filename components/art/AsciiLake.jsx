@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
 // Decorative ASCII mountain lake. Each layer moves by its own `depth` on scroll and pointer.
@@ -85,13 +85,17 @@ function draw(ctx, { cols, rows, cw, lh, colors, time, shift }) {
 const AsciiLake = () => {
     const { darkMode } = useTheme();
     const ref = useRef(null);
+    const [motionChanges, setMotionChanges] = useState(0);
     // A ref, so a theme change keeps the current frame instead of restarting the water.
     const timeRef = useRef(4);
 
     useEffect(() => {
         const canvas = ref.current;
         const ctx = canvas.getContext('2d');
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const still = motion.matches;
+        const restart = () => setMotionChanges((n) => n + 1);
+        motion.addEventListener('change', restart);
         const pointer = { x: 0 };
         let grid, frame = 0, last = 0, visible = true;
 
@@ -134,15 +138,16 @@ const AsciiLake = () => {
         }
         return () => {
             cancelAnimationFrame(frame);
+            motion.removeEventListener('change', restart);
             sizer.disconnect();
             seen.disconnect();
             window.removeEventListener('pointermove', move);
         };
-    }, [darkMode]);
+    }, [darkMode, motionChanges]);
 
     return (
         <div className="relative left-1/2 w-screen -translate-x-1/2">
-            <canvas ref={ref} aria-hidden="true" className="block h-72 w-full md:h-[26rem]" />
+            <canvas ref={ref} aria-hidden="true" className="block h-48 w-full md:h-64" />
         </div>
     );
 };

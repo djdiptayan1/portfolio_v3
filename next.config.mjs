@@ -4,12 +4,8 @@ const nextConfig = {
   reactCompiler: true,
   reactStrictMode: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**"
-      }
-    ]
+    remotePatterns: ['res.cloudinary.com', 'portfoliodata.djdiptayan.in', 'hacktime.githubsrmist.in', 'upload.wikimedia.org', 'kalvium.com']
+      .map((hostname) => ({ protocol: "https", hostname }))
   },
   async redirects() {
     return [

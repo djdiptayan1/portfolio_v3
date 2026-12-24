@@ -13,14 +13,14 @@ export const CLIENTS = [
     {
         slug: 'ctrcr-website',
         name: 'CTRCR, National Law University Mumbai',
-        need: 'A research centre needed to publish its research.',
+        need: 'A university research centre needed a website its own team could update.',
         built: 'A Next.js website with an Express backend and a custom CMS.',
     },
     {
         slug: 'jcrm-website',
         name: 'JCRM, rice manufacturer',
         need: 'A manufacturer needed to show its products online.',
-        built: 'A website that works on phones, tablets and desktops.',
+        built: 'A website that sets out the product range and services, so buyers can see them before they call.',
     },
 ];
 
@@ -38,9 +38,10 @@ const ClientWork = ({ projects = [] }) => (
                                     className="h-full w-full object-cover object-top" />
                             </div>
                         )}
-                        <div className={`flex grow flex-col gap-3 p-6 ${lead ? 'md:col-span-4 md:justify-end md:p-8' : ''}`}>
+                        <div className={`flex grow flex-col gap-3 p-6 ${lead ? 'md:col-span-4 md:justify-center md:p-8' : ''}`}>
                             <h3 className="font-serif text-2xl font-semibold md:text-3xl">{client.name}</h3>
-                            <p className="leading-relaxed text-stone-600 dark:text-stone-400">{client.need} {client.built}</p>
+                            <p className="text-sm text-stone-600 dark:text-stone-400">{client.need}</p>
+                            <p className="leading-relaxed">{client.built}</p>
                             {project?.website && (
                                 <a href={project.website} target="_blank" rel="noopener noreferrer"
                                     className="mt-auto pt-2 font-medium underline underline-offset-4 md:mt-2">

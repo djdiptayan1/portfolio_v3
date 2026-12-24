@@ -35,21 +35,13 @@ export default function Home({ skills, projects, experiences }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </Head>
       <HeroSection />
-      <div aria-hidden="true" className="relative left-1/2 w-screen -translate-x-1/2 overflow-clip border-y border-stone-900/10 py-6 dark:border-white/10">
-        <p className="band w-max whitespace-nowrap font-serif text-5xl font-semibold italic md:text-7xl">
-          {Array(3).fill(SERVICES.map((s) => s.title)).flat().map((title, i) => (
-            <span key={i}>{title}<span className="mx-6 not-italic text-accent dark:text-accent-light">✳</span></span>
-          ))}
-        </p>
-      </div>
       <ClientWork projects={projects} />
       <ServicesSection />
       <FeaturedWork projects={projects} />
       <LatestExperience experiences={experiences} />
       <AboutSection />
-      <p className="max-w-3xl leading-relaxed text-stone-600 dark:text-stone-400">
-        <strong className="text-stone-900 dark:text-stone-100">Tools I use:</strong> {skills.map((s) => s.name).join(', ')}
-      </p>
+      <h2 className="mb-3 font-serif text-2xl font-semibold">Tools I use</h2>
+      <p className="max-w-3xl leading-relaxed text-stone-600 dark:text-stone-400">{skills.map((s) => s.name).join(', ')}</p>
       <section className="reveal mt-20 flex flex-col items-start gap-6 border-t border-stone-900/10 pt-16 dark:border-white/10">
         <h2 className="font-serif text-4xl font-semibold tracking-tight md:text-6xl">Have a project in mind?</h2>
         <Link href="/contact" className={primaryButton}>Start a project</Link>

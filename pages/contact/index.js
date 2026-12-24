@@ -35,7 +35,7 @@ export default function Contact() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const field = 'w-full rounded-lg border border-stone-400 bg-transparent px-4 dark:border-stone-600';
+    const field = 'w-full rounded-lg border border-stone-500 bg-transparent px-4 dark:border-stone-400';
     const label = 'mb-2 block text-sm font-medium';
 
     return (

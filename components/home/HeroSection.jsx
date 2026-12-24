@@ -28,7 +28,7 @@ const HeroSection = () => (
                     <a href="#client-work" className={secondaryButton}>See client work</a>
                 </div>
             </div>
-            <div className="rise relative aspect-[4/5] w-52 overflow-clip rounded-2xl sm:w-64 lg:col-span-4 lg:w-72 lg:justify-self-end">
+            <div className="relative order-first size-20 overflow-clip rounded-full lg:order-none lg:col-span-4 lg:aspect-[4/5] lg:size-auto lg:w-72 lg:justify-self-end lg:rounded-2xl">
                 <Image src={PORTRAIT} unoptimized alt="Diptayan Jash" fill priority className="object-cover" />
             </div>
         </div>

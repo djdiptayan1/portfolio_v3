@@ -34,16 +34,18 @@ const ProjectModal = ({ project, onClose }) => {
             }}
             className="sheet m-auto mb-0 h-[92dvh] max-h-none w-full max-w-none overflow-clip rounded-t-3xl border border-stone-900/10 bg-[#faf9f5] p-0 text-inherit sm:mb-auto sm:h-[min(44rem,90dvh)] sm:w-[min(72rem,94vw)] sm:rounded-3xl dark:border-white/10 dark:bg-[#1f1e1d]">
             <div className={`flex h-full flex-col overflow-y-auto overscroll-contain lg:grid lg:overflow-clip ${images.length ? 'lg:grid-cols-[7fr_5fr]' : ''}`}>
-                <button type="button" autoFocus onClick={close} aria-label="Close"
-                    className="press absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-[#1f1e1d]/80 text-white">
-                    <X size={20} aria-hidden="true" />
-                </button>
+                {/* Phones get their own row for this, so it never covers the text. */}
+                <div className="sticky top-0 z-10 flex shrink-0 justify-end bg-[#faf9f5] p-2 lg:absolute lg:right-3 lg:top-3 lg:bg-transparent lg:p-0 dark:bg-[#1f1e1d] lg:dark:bg-transparent">
+                    <button type="button" autoFocus onClick={close} aria-label="Close" className="press flex size-11 items-center justify-center rounded-full bg-[#1f1e1d]/80 text-white">
+                        <X size={20} aria-hidden="true" />
+                    </button>
+                </div>
 
                 {images.length > 0 && (
                     <div className="flex shrink-0 flex-col bg-stone-200/60 lg:min-h-0 dark:bg-[#141413]">
                         <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:grow">
                             <Image key={images[index]} src={images[index]} alt={`${project.title} screenshot ${index + 1} of ${images.length}`}
-                                fill sizes="(max-width: 1024px) 100vw, 680px" className="fade object-contain" />
+                                fill sizes="(max-width: 1024px) 100vw, 680px" unoptimized={images[index].includes('res.cloudinary.com')} className="fade object-contain" />
                             {images.length > 1 && (
                                 <>
                                     <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className={`${arrow} left-3`}><ChevronLeft size={20} aria-hidden="true" /></button>
@@ -56,7 +58,7 @@ const ProjectModal = ({ project, onClose }) => {
                                 {images.map((src, i) => (
                                     <button key={src} type="button" onClick={() => setIndex(i)} aria-label={`Show screenshot ${i + 1}`} aria-current={i === index}
                                         className={`press relative h-14 w-20 shrink-0 overflow-clip rounded-lg border-2 ${i === index ? 'border-accent-light' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                                        <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                                        <Image src={src} alt="" fill sizes="80px" unoptimized={src.includes('res.cloudinary.com')} className="object-cover" />
                                     </button>
                                 ))}
                             </div>
@@ -88,7 +90,7 @@ const ProjectModal = ({ project, onClose }) => {
                     {links.length > 0 && (
                         <div className="sticky bottom-0 flex shrink-0 flex-wrap gap-3 border-t border-stone-900/10 bg-[#faf9f5] p-4 md:px-8 lg:static dark:border-white/10 dark:bg-[#1f1e1d]">
                             {links.map(([key, label], i) => (
-                                <a key={key} href={project[key]} target="_blank" rel="noopener noreferrer" className={i === 0 ? primaryButton : secondaryButton}>{label}</a>
+                                <a key={key} href={project[key]} target="_blank" rel="noopener noreferrer" className={`${i === 0 ? primaryButton : secondaryButton} max-sm:px-3 max-sm:text-sm`}>{label}</a>
                             ))}
                         </div>
                     )}
