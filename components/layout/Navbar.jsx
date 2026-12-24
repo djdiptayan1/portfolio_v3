@@ -40,7 +40,7 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                <button onClick={toggleTheme} className={`p-2 rounded-full transition-transform hover:rotate-12 ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
+                <button onClick={toggleTheme} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} className={`p-2 rounded-full transition-transform hover:rotate-12 ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
                     {darkMode ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
             </div>

@@ -3,6 +3,14 @@ import { Globe, Camera, Coffee, MessageCircle } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import PaperCard from '../ui/PaperCard';
 
+// To show a photo, put it in public/photos and set e.g. photo: '/photos/travel.jpg'.
+const INTERESTS = [
+    { title: 'Traveller', text: 'Exploring new cultures', Icon: Globe, photo: '' },
+    { title: 'Photographer', text: 'Capturing moments', Icon: Camera, photo: '' },
+    { title: 'Foodie', text: 'Taste is universal', Icon: Coffee, photo: '' },
+    { title: 'Connector', text: 'Talking to people', Icon: MessageCircle, photo: '' },
+];
+
 const AboutSection = () => {
     const { darkMode } = useTheme();
 
@@ -11,48 +19,29 @@ const AboutSection = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {/* Bio Card - Spans 2 columns */}
                 <PaperCard className="md:col-span-2 p-8 md:p-10 flex flex-col justify-center">
-                    <h3 className={`font-serif text-3xl italic mb-6 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
+                    <h2 className={`font-serif text-3xl italic mb-6 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
                         Beyond the Code
-                    </h3>
+                    </h2>
                     <div className={`h-1 w-12 mb-6 ${darkMode ? 'bg-stone-700' : 'bg-stone-300'}`}></div>
                     <p className={`text-lg leading-relaxed ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                        While I speak Java and JavaScript fluently, my life isn't just syntax.
-                        I believe that great engineering comes from understanding people and cultures.
+                        I travel, shoot photos, eat everything and talk to strangers.
+                        It&apos;s how I learn what people actually need.
                     </p>
                 </PaperCard>
 
                 {/* Interest Cards */}
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Globe size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Traveller</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Exploring new cultures</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Camera size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Photographer</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Capturing moments</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Coffee size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Foodie</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Taste is universal</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <MessageCircle size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Connector</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Talking to people</p>
-                    </div>
-                </PaperCard>
+                {INTERESTS.map(({ title, text, Icon, photo }) => (
+                    <PaperCard key={title} className="flex flex-col items-center justify-center text-center">
+                        {photo && <img src={photo} alt={title} className="w-full h-40 object-cover" />}
+                        <div className="p-6 flex flex-col items-center gap-4">
+                            {!photo && <Icon size={24} />}
+                            <div>
+                                <h3 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>{title}</h3>
+                                <p className={`text-xs mt-1 ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>{text}</p>
+                            </div>
+                        </div>
+                    </PaperCard>
+                ))}
             </div>
         </section>
     );

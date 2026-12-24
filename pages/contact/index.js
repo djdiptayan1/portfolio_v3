@@ -3,6 +3,8 @@ import { MessageCircle, ArrowRight } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import PaperCard from '../../components/ui/PaperCard';
 import { API_BASE } from '../../lib/api';
+import { EMAIL, whatsappUrl } from '../../lib/contact';
+import SEO from '../../components/SEO';
 
 export default function Contact() {
     const { darkMode } = useTheme();
@@ -38,13 +40,20 @@ export default function Contact() {
 
     return (
         <div className="max-w-2xl mx-auto animate-fade-in pt-10 pb-20">
+            <SEO title="Contact" description="Tell me about your website, web app or iOS project. Freelance developer in Bengaluru." />
             <PaperCard className="p-8 md:p-12">
                 <div className="text-center mb-10">
-                    <h2 className={`text-4xl font-serif mb-4 ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
+                    <h1 className={`text-4xl font-serif mb-4 ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
                         Get in Touch
-                    </h2>
+                    </h1>
                     <p className={`text-lg ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                        Have a project in mind or just want to say hi?
+                        Tell me what you need, who it is for and when you need it.
+                    </p>
+                    <p className={`mt-4 flex flex-wrap justify-center gap-6 text-sm ${darkMode ? 'text-stone-300' : 'text-stone-700'}`}>
+                        <a href={`mailto:${EMAIL}`} className="underline underline-offset-4">{EMAIL}</a>
+                        {whatsappUrl && (
+                            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">WhatsApp</a>
+                        )}
                     </p>
                 </div>
 
@@ -55,7 +64,7 @@ export default function Contact() {
                         </div>
                         <h3 className={`text-2xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>Message Sent!</h3>
                         <p className={darkMode ? 'text-stone-400' : 'text-stone-600'}>
-                            Thanks for reaching out. I'll get back to you as soon as possible.
+                            Thanks for reaching out. I&apos;ll get back to you as soon as possible.
                         </p>
                         <button
                             onClick={() => setStatus('idle')}

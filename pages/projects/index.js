@@ -29,7 +29,7 @@ export default function Projects({ projects }) {
                 title="Projects"
                 description="Explore the projects of Diptayan Jash, featuring web and app development work using React, Next.js, and more."
             />
-            <h2 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>All Works</h2>
+            <h1 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>All Works</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {projects.map((project) => (
                     <PaperCard

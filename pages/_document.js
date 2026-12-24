@@ -7,8 +7,8 @@ export default function Document() {
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="language" content="English" />
-        <meta name="geo.region" content="US;IN" />
-        <meta name="geo.placename" content="New York;Mumbai" />
+        <meta name="geo.region" content="IN-KA" />
+        <meta name="geo.placename" content="Bengaluru" />
         <meta name="rating" content="General" />
 
         {/* Favicon */}

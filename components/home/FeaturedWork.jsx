@@ -11,7 +11,7 @@ const FeaturedWork = ({ projects = [], loading = false }) => {
         <section className="py-16 md:py-24 border-t border-dashed border-stone-300/30">
             <div className="flex justify-between items-end mb-12">
                 <div>
-                    <h2 className={`text-3xl md:text-4xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Selected Work</h2>
+                    <h2 className={`text-3xl md:text-4xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Other Projects</h2>
                 </div>
                 <Link
                     href="/projects"

@@ -66,6 +66,8 @@ const MobileNavigation = () => {
 
                 <button
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label="Menu"
+                    aria-expanded={mobileMenuOpen}
                     className={`px-3 py-2 text-xs font-medium rounded-full transition-all flex items-center justify-center ${mobileMenuOpen
                             ? (darkMode ? 'bg-stone-800 text-stone-100' : 'bg-stone-200 text-stone-900')
                             : (darkMode ? 'text-stone-400' : 'text-stone-500')

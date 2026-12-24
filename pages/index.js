@@ -1,49 +1,50 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import HeroSection from '../components/home/HeroSection';
-import TechStackSection from '../components/home/TechStackSection';
+import ClientWork, { CLIENTS } from '../components/home/ClientWork';
+import ServicesSection, { SERVICES } from '../components/home/ServicesSection';
 import AboutSection from '../components/home/AboutSection';
 import FeaturedWork from '../components/home/FeaturedWork';
 import LatestExperience from '../components/home/LatestExperience';
-import CertificationsSection from '../components/home/CertificationsSection';
-import { fetchFromApi, parseDate } from '../lib/api';
+import { fetchFromApi } from '../lib/api';
+import { EMAIL } from '../lib/contact';
+import Head from 'next/head';
 import SEO from '../components/SEO';
-import { ArticleJsonLd } from 'next-seo';
 
-export default function Home({ skills, projects, experiences, certifications, resumeUrl }) {
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Diptayan Jash',
+  url: 'https://www.djdiptayan.in',
+  image: 'https://www.djdiptayan.in/og.jpg',
+  email: EMAIL,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  founder: { '@type': 'Person', name: 'Diptayan Jash', jobTitle: 'Full-stack developer' },
+  makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+};
+
+export default function Home({ skills, projects, experiences, resumeUrl }) {
   const { darkMode } = useTheme();
+  const otherProjects = projects.filter((p) => !CLIENTS.some((c) => c.slug === p.slug));
 
   return (
     <div className="max-w-4xl mx-auto animate-fade-in">
       <SEO
-        title="Home"
-        description="Dive into the diverse portfolio of Diptayan Jash, a proficient web and app developer with a strong academic background. With expertise in languages like Java, C, C++, Python, JavaScript, TypeScript, and databases like Firebase and MongoDB, he excels in server-side development."
+        title="Freelance Full-Stack Developer in Bengaluru"
+        description="Diptayan Jash builds business websites, web apps, MVPs and iOS apps. Freelance full-stack developer based in Bengaluru."
       />
-      <ArticleJsonLd
-        useAppDir={false}
-        url="https://www.djdiptayan.in/"
-        title="Diptayan Jash | Web Developer & Portfolio"
-        images={[
-          'https://www.djdiptayan.in/dj.png'
-        ]}
-        datePublished="2024-01-01T08:00:00+08:00"
-        dateModified={new Date().toISOString()}
-        authorName={[
-          {
-            name: 'Diptayan Jash',
-            url: 'https://www.djdiptayan.in',
-          },
-        ]}
-        publisherName="Diptayan Jash"
-        publisherLogo="https://www.djdiptayan.in/dj.png"
-        description="Diptayan Jash is a proficient web and app developer with expertise in React, Next.js, Node.js, and more."
-      />
+      <Head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      </Head>
       <HeroSection resumeUrl={resumeUrl} />
-      <TechStackSection skills={skills} />
-      <AboutSection />
-      <FeaturedWork projects={projects} />
+      <ClientWork projects={projects} />
+      <ServicesSection />
+      <FeaturedWork projects={otherProjects} />
       <LatestExperience experiences={experiences} />
-      <CertificationsSection certifications={certifications} />
+      <AboutSection />
+      <p className={`pb-8 text-sm leading-relaxed ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
+        <strong>Tools I use:</strong> {skills.map((s) => s.name).join(', ')}
+      </p>
       <div className={`w-full h-px ${darkMode ? 'bg-white/10' : 'bg-stone-200'}`}></div>
     </div>
   );
@@ -51,11 +52,10 @@ export default function Home({ skills, projects, experiences, certifications, re
 
 export async function getStaticProps() {
   // Fetch data from API - backend returns sorted data with featured items first
-  const [skills, projects, experiences, certifications, socials] = await Promise.all([
+  const [skills, projects, experiences, socials] = await Promise.all([
     fetchFromApi('/skills'),
     fetchFromApi('/projects'),
     fetchFromApi('/experiences'),
-    fetchFromApi('/certifications'),
     fetchFromApi('/socials')
   ]);
 
@@ -68,7 +68,6 @@ export async function getStaticProps() {
       skills: skills || [],
       projects: projects || [],
       experiences: experiences || [],
-      certifications: certifications || [],
       resumeUrl
     },
     revalidate: 60

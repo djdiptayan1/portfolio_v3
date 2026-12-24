@@ -6,9 +6,9 @@ export default function SEO({ title, description, image, article }) {
     const siteUrl = 'https://www.djdiptayan.in';
     const canonical = `${siteUrl}${router.asPath === '/' ? '' : router.asPath}`.split('?')[0];
 
-    const defaultTitle = 'Diptayan Jash | Web Developer & Portfolio';
-    const defaultDescription = 'Diptayan Jash is a proficient web and app developer with expertise in React, Next.js, Node.js, and more. Explore his portfolio, projects, and experience.';
-    const defaultImage = `${siteUrl}/dj.png`;
+    const defaultTitle = 'Diptayan Jash | Freelance Full-Stack Developer';
+    const defaultDescription = 'Freelance full-stack developer in Bengaluru building websites, web apps, MVPs and iOS apps.';
+    const defaultImage = `${siteUrl}/og.jpg`;
 
     return (
         <NextSeo
@@ -23,7 +23,7 @@ export default function SEO({ title, description, image, article }) {
                 images: [
                     {
                         url: image || defaultImage,
-                        width: 1200,
+                        width: 630,
                         height: 630,
                         alt: title || 'Diptayan Jash Portfolio',
                     },

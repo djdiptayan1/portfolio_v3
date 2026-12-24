@@ -9,7 +9,8 @@ export default function Experience({ experiences }) {
 
     return (
         <div className="max-w-3xl mx-auto animate-fade-in pt-10 pb-20">
-            <h2 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Experience</h2>
+            <SEO title="Experience" description="Where Diptayan Jash has worked: full-stack, iOS and research roles." />
+            <h1 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Experience</h1>
             <div className={`relative border-l ${darkMode ? 'border-white/10' : 'border-stone-300'} ml-3 space-y-16`}>
                 {experiences.map((exp) => (
                     <div key={exp._id} className="relative pl-8 group">
@@ -18,9 +19,9 @@ export default function Experience({ experiences }) {
               ${darkMode ? 'bg-stone-900 border-stone-500 group-hover:bg-stone-100' : 'bg-white border-stone-400 group-hover:bg-stone-800'}
             `}></div>
                         <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-4">
-                            <h3 className={`text-2xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
+                            <h2 className={`text-2xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
                                 {exp.position}
-                            </h3>
+                            </h2>
                             <span className={`text-xs font-bold uppercase tracking-widest ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
                                 {exp.date?.start} — {exp.date?.end || 'Present'}
                             </span>

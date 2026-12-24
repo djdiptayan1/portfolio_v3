@@ -7,8 +7,8 @@ export default function App({ Component, pageProps }) {
   return (
     <ThemeProvider>
       <DefaultSeo
-        title="Diptayan Jash | Web Developer & Portfolio"
-        description="Diptayan Jash is a proficient web and app developer with expertise in React, Next.js, Node.js, and more. Explore his portfolio, projects, and experience."
+        title="Diptayan Jash | Freelance Full-Stack Developer"
+        description="Freelance full-stack developer in Bengaluru building websites, web apps, MVPs and iOS apps."
         openGraph={{
           type: 'website',
           locale: 'en_US',
@@ -16,8 +16,8 @@ export default function App({ Component, pageProps }) {
           site_name: 'Diptayan Jash Portfolio',
           images: [
             {
-              url: 'https://www.djdiptayan.in/dj.png',
-              width: 1200,
+              url: 'https://www.djdiptayan.in/og.jpg',
+              width: 630,
               height: 630,
               alt: 'Diptayan Jash Portfolio',
             },
