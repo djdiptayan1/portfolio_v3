@@ -7,6 +7,10 @@ export const ThemeProvider = ({ children }) => {
 
     const toggleTheme = () => setDarkMode(!darkMode);
 
+    useEffect(() => {
+        document.documentElement.classList.toggle('dark', darkMode);
+    }, [darkMode]);
+
     return (
         <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
             {children}

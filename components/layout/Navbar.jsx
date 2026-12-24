@@ -1,50 +1,69 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
+const LINKS = [
+    { name: 'Home', path: '/' },
+    { name: 'Projects', path: '/projects' },
+    { name: 'Experience', path: '/experience' },
+    { name: 'Contact', path: '/contact' },
+];
+
+// Floating terminal-style bar.
 const Navbar = () => {
     const { darkMode, toggleTheme } = useTheme();
-    const router = useRouter();
-
-    const navItems = [
-        { name: 'Home', path: '/' },
-        { name: 'Projects', path: '/projects' },
-        { name: 'Experiences', path: '/experience' },
-        { name: 'Certifications', path: '/certifications' },
-        { name: 'Contact', path: '/contact' },
-    ];
-
-    const isActive = (path) => router.pathname === path;
+    const { pathname } = useRouter();
+    const [open, setOpen] = useState(false);
+    const icon = 'press flex size-10 items-center justify-center rounded-full hover:bg-stone-900/8 dark:hover:bg-white/10';
 
     return (
-        <nav className={`fixed top-0 w-full z-40 transition-all duration-300 border-b backdrop-blur-md ${darkMode ? 'bg-[#121212]/80 border-white/5' : 'bg-[#fdfbf7]/80 border-stone-200'}`}>
-            <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-                <Link href="/" className={`font-serif text-2xl font-bold cursor-pointer tracking-tight ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>
-                    djdiptayan.
-                </Link>
-
-                <div className="hidden md:flex gap-1">
-                    {navItems.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.path}
-                            className={`px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${isActive(item.path)
-                                ? (darkMode ? 'bg-white/10 text-stone-100' : 'bg-stone-200 text-stone-900')
-                                : (darkMode ? 'text-stone-400 hover:text-stone-200' : 'text-stone-500 hover:text-stone-800')
-                                }`}
-                        >
-                            {item.name}
+        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+            {/* A tap anywhere outside closes the menu. */}
+            {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 md:hidden" />}
+            <div className="relative mx-auto max-w-4xl overflow-clip rounded-[1.75rem] border border-stone-900/12 bg-[#faf9f5]/80 font-mono text-sm shadow-lg shadow-stone-900/8 backdrop-blur-xl dark:border-white/12 dark:bg-[#2a2927]/80 dark:shadow-black/40">
+                <nav aria-label="Main" className="flex h-14 items-center justify-between gap-2 pl-5 pr-2">
+                    <Link href="/" translate="no" onClick={() => setOpen(false)} className="group whitespace-nowrap font-semibold">
+                        <span aria-hidden="true" className="mr-2 inline-block text-accent transition-transform duration-200 group-hover:translate-x-1 dark:text-accent-light">&gt;_</span>
+                        diptayan
+                    </Link>
+                    <div className="flex items-center gap-1">
+                        <div className="hidden items-center gap-1 md:flex">
+                            {LINKS.slice(1, 3).map((item) => {
+                                const active = pathname === item.path;
+                                return (
+                                    <Link key={item.path} href={item.path} aria-current={active ? 'page' : undefined}
+                                        className={`press rounded-full px-4 py-2 ${active ? 'bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900' : 'hover:bg-stone-900/8 dark:hover:bg-white/10'}`}>
+                                        <span aria-hidden="true" className="opacity-50">/</span>{item.name.toLowerCase()}
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        <button type="button" onClick={toggleTheme} className={icon} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+                            {darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+                        </button>
+                        <Link href="/contact" onClick={() => setOpen(false)} aria-current={pathname === '/contact' ? 'page' : undefined}
+                            className="press whitespace-nowrap rounded-full bg-accent-light px-4 py-2 font-semibold text-[#141413] hover:bg-[#e58c6d]">
+                            Hire me
                         </Link>
-                    ))}
-                </div>
-
-                <button onClick={toggleTheme} className={`p-2 rounded-full transition-transform hover:rotate-12 ${darkMode ? 'text-stone-400' : 'text-stone-500'}`}>
-                    {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
+                        <button type="button" onClick={() => setOpen(!open)} className={`${icon} md:hidden`} aria-label="Menu" aria-expanded={open}>
+                            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+                        </button>
+                    </div>
+                </nav>
+                {open && (
+                    <div className="flex flex-col border-t border-stone-900/10 p-2 md:hidden dark:border-white/10">
+                        {LINKS.map((item) => (
+                            <Link key={item.path} href={item.path} onClick={() => setOpen(false)} aria-current={pathname === item.path ? 'page' : undefined}
+                                className={`press rounded-2xl px-4 py-3 font-serif text-2xl ${pathname === item.path ? 'text-accent dark:text-accent-light' : ''}`}>
+                                {item.name}
+                            </Link>
+                        ))}
+                    </div>
+                )}
             </div>
-        </nav>
+        </header>
     );
 };
 

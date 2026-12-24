@@ -4,16 +4,18 @@ import { ExternalLink } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import PaperCard from '../../components/ui/PaperCard';
 import { fetchFromApi } from '../../lib/api';
+import SEO from '../../components/SEO';
 
 export default function Certifications({ certifications }) {
     const { darkMode } = useTheme();
 
     return (
         <div className="max-w-4xl mx-auto animate-fade-in pt-10 pb-20">
-            <h2 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Certifications</h2>
+            <SEO title="Certifications" description="Certifications earned by Diptayan Jash in cloud, GitHub, databases and machine learning." />
+            <h1 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Certifications</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {certifications.map((cert) => (
-                    <PaperCard key={cert._id} hoverEffect={true} className="p-6 flex gap-6 items-start">
+                    <PaperCard key={cert._id} className="p-6 flex gap-6 items-start">
                         {cert.image && (
                             <Image
                                 src={cert.image}
@@ -24,9 +26,9 @@ export default function Certifications({ certifications }) {
                             />
                         )}
                         <div className="flex-1 min-w-0">
-                            <h4 className={`text-lg font-medium font-serif leading-tight mb-2 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
+                            <h2 className={`text-lg font-medium font-serif leading-tight mb-2 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
                                 {cert.title}
-                            </h4>
+                            </h2>
                             <p className={`text-xs uppercase tracking-wider mb-4 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
                                 {cert.date_str}
                             </p>
@@ -38,7 +40,7 @@ export default function Certifications({ certifications }) {
                                         rel="noopener noreferrer"
                                         className={`text-xs hover:underline ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}
                                     >
-                                        Provider
+                                        Issuer
                                     </a>
                                 )}
                                 {cert.certificate_link && (

@@ -1,62 +1,38 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, FileText } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import Image from 'next/image';
+import { PORTRAIT } from '../../lib/images';
+import AsciiLake from '../art/AsciiLake';
+import { whatsappUrl } from '../../lib/contact';
 
-const HeroSection = ({ resumeUrl }) => {
-    const { darkMode } = useTheme();
+export const primaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg bg-accent-light px-6 font-medium text-[#141413] hover:bg-[#e58c6d]';
+export const secondaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg border border-stone-900/25 px-6 font-medium hover:border-stone-900 dark:border-white/25 dark:hover:border-white';
 
-    return (
-        <section className="space-y-8 md:space-y-12 py-12 md:py-20 border-b border-dashed border-stone-300/30">
-            <div className="space-y-6">
-                <div className="inline-block">
-                    <h1 className={`text-6xl md:text-8xl font-serif font-medium tracking-tight leading-none ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>
-                        Diptayan Jash
-                    </h1>
-                    <p className={`text-xl md:text-2xl mt-4 font-serif italic ${darkMode ? 'text-stone-500' : 'text-stone-400'}`}>
-                        Full Stack Engineer
-                    </p>
-                </div>
-
-                <p className={`text-lg md:text-xl font-light leading-relaxed max-w-2xl ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                    Crafting digital architectures with clarity and precision.
-                    I build scalable backend systems and minimal interfaces that feel tangible.
+const HeroSection = () => (
+    <section className="pt-10 md:pt-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-8">
+                <h1 translate="no" className="away font-serif text-[clamp(4.5rem,19vw,10.5rem)] font-semibold leading-[0.84] tracking-[-0.035em]">
+                    Diptayan<br /> <span className="text-accent dark:text-accent-light">Jash</span>
+                </h1>
+                <p className="mt-8 max-w-xl text-xl leading-relaxed text-stone-700 md:text-2xl dark:text-stone-300">
+                    Full-stack developer in Bengaluru. I build websites, web apps, iOS apps and AI features that help your business get work done.
                 </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                    {whatsappUrl ? (
+                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>Message me on WhatsApp</a>
+                    ) : (
+                        <Link href="/contact" className={primaryButton}>Start a project</Link>
+                    )}
+                    <a href="#client-work" className={secondaryButton}>See client work</a>
+                </div>
             </div>
-
-            <div className="flex flex-wrap gap-4">
-                <Link
-                    href="/projects"
-                    className={`flex items-center gap-2 px-8 py-3 transition-colors text-sm uppercase tracking-widest font-bold ${darkMode
-                        ? 'bg-stone-100 text-stone-900 hover:bg-white'
-                        : 'bg-stone-900 text-white hover:bg-black'
-                        }`}
-                >
-                    View Work <ArrowRight size={16} />
-                </Link>
-                <Link
-                    href="/contact"
-                    className={`flex items-center gap-2 px-8 py-3 border transition-colors text-sm uppercase tracking-widest font-bold ${darkMode
-                        ? 'border-stone-700 text-stone-300 hover:border-stone-500'
-                        : 'border-stone-300 text-stone-600 hover:border-stone-900'
-                        }`}
-                >
-                    Contact
-                </Link>
-                <a
-                    href={resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-2 px-8 py-3 border transition-colors text-sm uppercase tracking-widest font-bold ${darkMode
-                        ? 'border-stone-700 text-stone-300 hover:border-stone-500'
-                        : 'border-stone-300 text-stone-600 hover:border-stone-900'
-                        }`}
-                >
-                    Resume <FileText size={16} />
-                </a>
+            <div className="relative order-first size-20 overflow-clip rounded-full lg:order-none lg:col-span-4 lg:aspect-[4/5] lg:size-auto lg:w-72 lg:justify-self-end lg:rounded-2xl">
+                <Image src={PORTRAIT} unoptimized alt="Diptayan Jash" fill priority className="object-cover" />
             </div>
-        </section>
-    );
-};
+        </div>
+        <AsciiLake />
+    </section>
+);
 
 export default HeroSection;

@@ -1,50 +1,42 @@
 import React from 'react';
-import { MapPin } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
 import { fetchFromApi } from '../../lib/api';
+import Head from 'next/head';
 import SEO from '../../components/SEO';
+import Description from '../../components/ui/Description';
 
 export default function Experience({ experiences }) {
-    const { darkMode } = useTheme();
-
     return (
-        <div className="max-w-3xl mx-auto animate-fade-in pt-10 pb-20">
-            <h2 className={`text-5xl font-serif mb-16 ${darkMode ? 'text-stone-100' : 'text-stone-900'}`}>Experience</h2>
-            <div className={`relative border-l ${darkMode ? 'border-white/10' : 'border-stone-300'} ml-3 space-y-16`}>
-                {experiences.map((exp) => (
-                    <div key={exp._id} className="relative pl-8 group">
-                        <div className={`
-              absolute -left-[5px] top-2 w-[10px] h-[10px] rounded-full border transition-colors duration-300
-              ${darkMode ? 'bg-stone-900 border-stone-500 group-hover:bg-stone-100' : 'bg-white border-stone-400 group-hover:bg-stone-800'}
-            `}></div>
-                        <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-4">
-                            <h3 className={`text-2xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
-                                {exp.position}
-                            </h3>
-                            <span className={`text-xs font-bold uppercase tracking-widest ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
-                                {exp.date?.start} — {exp.date?.end || 'Present'}
-                            </span>
-                        </div>
-                        <div className={`flex items-center gap-2 text-sm mb-6 font-medium uppercase tracking-wide ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                            <MapPin size={14} className="opacity-50" />
-                            {exp.company}
-                        </div>
-                        <p className={`text-lg leading-relaxed font-light whitespace-pre-line ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                            {exp.description}
-                        </p>
+        <div className="pb-16 pt-12 md:pt-20">
+            <SEO title="Full-Stack, AI and iOS Experience | Diptayan Jash" description="Diptayan Jash's work at Kalvium, Infosys, Sony Research India, Samsung R&D and IIT Madras across full-stack, AI and iOS." />
+            <Head>
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': 'https://www.djdiptayan.in/#person', name: 'Diptayan Jash', url: 'https://www.djdiptayan.in' } }) }} />
+            </Head>
+            <h1 className="away mb-4 font-serif text-5xl font-semibold tracking-tight md:text-7xl">Experience</h1>
+            <p className="mb-12 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">
+                Full-stack, AI and iOS work: products people use at work, mobile apps and research.
+            </p>
+            {experiences.map((exp) => (
+                <article key={exp._id} className="reveal grid gap-4 border-t border-stone-900/10 py-10 md:grid-cols-12 md:gap-8 dark:border-white/10">
+                    <p className="text-sm text-stone-600 md:col-span-3 md:pt-2 dark:text-stone-400">
+                        {exp.date?.start} to {exp.date?.end || 'Present'}
+                    </p>
+                    <div className="md:col-span-9">
+                        <h2 className="font-serif text-3xl font-semibold">{exp.position}</h2>
+                        <p className="mb-4 font-medium">{exp.company}</p>
+                        <Description text={exp.description} />
                     </div>
-                ))}
-            </div>
+                </article>
+            ))}
         </div>
     );
 }
 
 export async function getStaticProps() {
     // Backend already returns experiences sorted by most recent first
-    const experiences = await fetchFromApi('/experiences');
+    const [experiences, socials] = await Promise.all([fetchFromApi('/experiences'), fetchFromApi('/socials')]);
 
     return {
-        props: { experiences: experiences || [] },
+        props: { experiences, socials },
         revalidate: 60
     };
 }

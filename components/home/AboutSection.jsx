@@ -1,60 +1,52 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Globe, Camera, Coffee, MessageCircle } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
-import PaperCard from '../ui/PaperCard';
+import { INTEREST_PHOTOS } from '../../lib/images';
+import Section from '../ui/Section';
+
+// Each card shows its three photos from Cloudinary (see lib/images.js) on hover or tap.
+const INTERESTS = [
+    { title: 'Traveller', text: 'Exploring new cultures', Icon: Globe, photos: 'travel' },
+    { title: 'Photographer', text: 'Capturing moments', Icon: Camera, photos: 'photography' },
+    { title: 'Foodie', text: 'Taste is universal', Icon: Coffee, photos: 'food' },
+    { title: 'Connector', text: 'Talking to people', Icon: MessageCircle, photos: 'people' },
+];
+
+const tile = 'reveal press group relative flex aspect-[3/4] flex-col justify-end overflow-clip rounded-2xl border border-stone-900/10 bg-white p-3 text-left sm:p-4 md:p-5 dark:border-white/10 dark:bg-[#2a2927]';
+// Where each of the three photos sits, and the direction it arrives from.
+const SPOTS = [
+    ['inset-x-0 top-0 h-3/5', '-translate-y-6'],
+    ['bottom-0 left-0 h-2/5 w-1/2', '-translate-x-6'],
+    ['bottom-0 right-0 h-2/5 w-1/2', 'translate-x-6'],
+];
 
 const AboutSection = () => {
-    const { darkMode } = useTheme();
+    const [open, setOpen] = useState('');
 
     return (
-        <section className="py-16 md:py-24 space-y-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Bio Card - Spans 2 columns */}
-                <PaperCard className="md:col-span-2 p-8 md:p-10 flex flex-col justify-center">
-                    <h3 className={`font-serif text-3xl italic mb-6 ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>
-                        Beyond the Code
-                    </h3>
-                    <div className={`h-1 w-12 mb-6 ${darkMode ? 'bg-stone-700' : 'bg-stone-300'}`}></div>
-                    <p className={`text-lg leading-relaxed ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                        While I speak Java and JavaScript fluently, my life isn't just syntax.
-                        I believe that great engineering comes from understanding people and cultures.
-                    </p>
-                </PaperCard>
-
-                {/* Interest Cards */}
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Globe size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Traveller</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Exploring new cultures</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Camera size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Photographer</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Capturing moments</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <Coffee size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Foodie</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Taste is universal</p>
-                    </div>
-                </PaperCard>
-
-                <PaperCard className="p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-stone-50/5 transition-colors">
-                    <MessageCircle size={24} />
-                    <div>
-                        <h4 className={`font-serif text-lg ${darkMode ? 'text-stone-200' : 'text-stone-800'}`}>Connector</h4>
-                        <p className={`text-xs mt-1 ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>Talking to people</p>
-                    </div>
-                </PaperCard>
+        <Section title="Beyond the code">
+            <p className="-mt-4 mb-8 max-w-xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">
+                I travel, shoot photos, eat everything and talk to strangers. It’s how I learn what people actually need.
+            </p>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {INTERESTS.map(({ title, text, Icon, photos }) => {
+                    const shown = open === title;
+                    return (
+                        <button key={title} type="button" aria-pressed={shown} aria-label={`${title}: show photos`}
+                            onClick={() => setOpen(shown ? '' : title)} className={tile}>
+                            <Icon size={28} aria-hidden="true" className="mb-auto text-accent dark:text-accent-light" />
+                            <span className="font-serif text-lg font-semibold sm:text-2xl">{title}</span>
+                            <span className="text-sm text-stone-600 dark:text-stone-400">{text}</span>
+                            {SPOTS.map(([spot, from], i) => (
+                                <img key={spot} src={INTEREST_PHOTOS[photos][i]} alt="" loading="lazy" width="600" height="600"
+                                    style={{ transitionDelay: `${i * 50}ms` }}
+                                    className={`absolute border border-[#faf9f5] object-cover transition duration-300 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 dark:border-[#1f1e1d] ${spot} group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:translate-x-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 ${shown ? 'opacity-100' : `${from} opacity-0`}`} />
+                            ))}
+                            <span aria-hidden="true" className={`absolute left-3 top-3 rounded-full bg-[#1f1e1d]/80 px-3 py-1 font-mono text-xs text-white opacity-0 transition-opacity duration-300 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100 ${shown ? 'opacity-100' : ''}`}>{title.toLowerCase()}</span>
+                        </button>
+                    );
+                })}
             </div>
-        </section>
+        </Section>
     );
 };
 

@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { MessageCircle, ArrowRight } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
-import PaperCard from '../../components/ui/PaperCard';
-import { API_BASE } from '../../lib/api';
+import { primaryButton, secondaryButton } from '../../components/home/HeroSection';
+import { API_BASE, fetchFromApi } from '../../lib/api';
+import { EMAIL, whatsappUrl } from '../../lib/contact';
+import SEO from '../../components/SEO';
 
 export default function Contact() {
-    const { darkMode } = useTheme();
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [status, setStatus] = useState('idle'); // idle, submitting, success, error
     const [error, setError] = useState('');
@@ -36,111 +35,59 @@ export default function Contact() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    return (
-        <div className="max-w-2xl mx-auto animate-fade-in pt-10 pb-20">
-            <PaperCard className="p-8 md:p-12">
-                <div className="text-center mb-10">
-                    <h2 className={`text-4xl font-serif mb-4 ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>
-                        Get in Touch
-                    </h2>
-                    <p className={`text-lg ${darkMode ? 'text-stone-400' : 'text-stone-600'}`}>
-                        Have a project in mind or just want to say hi?
-                    </p>
-                </div>
+    const field = 'w-full rounded-lg border border-stone-500 bg-transparent px-4 dark:border-stone-400';
+    const label = 'mb-2 block text-sm font-medium';
 
+    return (
+        <div className="grid gap-12 pb-16 pt-12 md:pt-20 lg:grid-cols-12">
+            <SEO title="Hire a Freelance Developer in Bengaluru | Diptayan Jash" description="Need a website, web app, iOS app or AI feature? Tell me what you need and when. Message Diptayan Jash, a freelance developer in Bengaluru." />
+            <div className="lg:col-span-5">
+                <h1 className="away mb-6 font-serif text-5xl font-semibold tracking-tight md:text-6xl">Tell me about your project</h1>
+                <p className="mb-6 text-lg leading-relaxed text-stone-600 dark:text-stone-400">
+                    What you need, who it is for and when you need it.
+                </p>
+                <p className="flex flex-col items-start gap-3">
+                    <a href={`mailto:${EMAIL}`} className="font-medium underline underline-offset-4">{EMAIL}</a>
+                    {whatsappUrl && (
+                        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Message me on WhatsApp</a>
+                    )}
+                </p>
+            </div>
+
+            <div className="lg:col-span-7" aria-live="polite">
                 {status === 'success' ? (
-                    <div className="text-center py-12 space-y-6 animate-fade-in">
-                        <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center ${darkMode ? 'bg-green-500/20 text-green-400' : 'bg-green-100 text-green-600'}`}>
-                            <MessageCircle size={32} />
-                        </div>
-                        <h3 className={`text-2xl font-serif ${darkMode ? 'text-stone-100' : 'text-stone-800'}`}>Message Sent!</h3>
-                        <p className={darkMode ? 'text-stone-400' : 'text-stone-600'}>
-                            Thanks for reaching out. I'll get back to you as soon as possible.
-                        </p>
-                        <button
-                            onClick={() => setStatus('idle')}
-                            className={`mt-6 px-8 py-3 text-sm uppercase tracking-widest font-bold border transition-colors ${darkMode
-                                ? 'border-stone-700 text-stone-300 hover:border-stone-500'
-                                : 'border-stone-300 text-stone-600 hover:border-stone-900'
-                                }`}
-                        >
-                            Send Another
-                        </button>
+                    <div className="space-y-4">
+                        <h2 className="font-serif text-3xl font-semibold">Message sent</h2>
+                        <p className="text-stone-600 dark:text-stone-400">Thanks for reaching out. I’ll reply to the email you gave.</p>
+                        <button type="button" onClick={() => setStatus('idle')} className={secondaryButton}>Send another</button>
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-2">
-                                <label htmlFor="name" className={`text-xs font-bold uppercase tracking-widest ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
-                                    Name
-                                </label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className={`w-full p-3 bg-transparent border outline-none transition-colors focus:border-stone-500 ${darkMode ? 'border-white/10 text-stone-200' : 'border-stone-200 text-stone-800'
-                                        }`}
-                                    placeholder="Jane Doe"
-                                />
+                        <div className="grid gap-6 md:grid-cols-2">
+                            <div>
+                                <label htmlFor="name" className={label}>Name</label>
+                                <input type="text" id="name" name="name" autoComplete="name" required value={formData.name} onChange={handleChange} className={`${field} h-12`} />
                             </div>
-                            <div className="space-y-2">
-                                <label htmlFor="email" className={`text-xs font-bold uppercase tracking-widest ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
-                                    Email
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    className={`w-full p-3 bg-transparent border outline-none transition-colors focus:border-stone-500 ${darkMode ? 'border-white/10 text-stone-200' : 'border-stone-200 text-stone-800'
-                                        }`}
-                                    placeholder="jane@example.com"
-                                />
+                            <div>
+                                <label htmlFor="email" className={label}>Email</label>
+                                <input type="email" id="email" name="email" autoComplete="email" spellCheck={false} required value={formData.email} onChange={handleChange} className={`${field} h-12`} />
                             </div>
                         </div>
-
-                        <div className="space-y-2">
-                            <label htmlFor="message" className={`text-xs font-bold uppercase tracking-widest ${darkMode ? 'text-stone-500' : 'text-stone-500'}`}>
-                                Message
-                            </label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                required
-                                rows={6}
-                                value={formData.message}
-                                onChange={handleChange}
-                                className={`w-full p-3 bg-transparent border outline-none transition-colors focus:border-stone-500 resize-none ${darkMode ? 'border-white/10 text-stone-200' : 'border-stone-200 text-stone-800'
-                                    }`}
-                                placeholder="Tell me about your project..."
-                            />
+                        <div>
+                            <label htmlFor="message" className={label}>Message</label>
+                            <textarea id="message" name="message" required rows={6} value={formData.message} onChange={handleChange} className={`${field} py-3`} />
                         </div>
-
-                        {status === 'error' && (
-                            <p className="text-sm text-red-500">{error}</p>
-                        )}
-
-                        <div className="pt-4 flex justify-end">
-                            <button
-                                type="submit"
-                                disabled={status === 'submitting'}
-                                className={`flex items-center gap-2 px-10 py-4 text-sm uppercase tracking-widest font-bold transition-all ${darkMode
-                                    ? 'bg-stone-100 text-stone-900 hover:bg-white disabled:bg-stone-800 disabled:text-stone-600'
-                                    : 'bg-stone-900 text-white hover:bg-black disabled:bg-stone-200 disabled:text-stone-400'
-                                    }`}
-                            >
-                                {status === 'submitting' ? 'Sending...' : 'Send Message'}
-                                {status !== 'submitting' && <ArrowRight size={16} />}
-                            </button>
-                        </div>
+                        {status === 'error' && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
+                        <button type="submit" disabled={status === 'submitting'} className={`${primaryButton} w-full disabled:opacity-60 md:w-auto`}>
+                            {status === 'submitting' ? 'Sending…' : 'Send message'}
+                        </button>
                     </form>
                 )}
-            </PaperCard>
+            </div>
         </div>
     );
+}
+
+export async function getStaticProps() {
+    return { props: { socials: await fetchFromApi('/socials') }, revalidate: 60 };
 }
