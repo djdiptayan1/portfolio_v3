@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Section from '../ui/Section';
 import PaperCard from '../ui/PaperCard';
 import NoCover from '../ui/NoCover';
+import Img from '../ui/Img';
 
 const FeaturedWork = ({ projects = [] }) => {
     const picks = projects.filter((p) => p.showOnHome && !p.clientWork);
@@ -15,8 +16,8 @@ const FeaturedWork = ({ projects = [] }) => {
                     <Link key={project._id} href="/projects" className={`press block rounded-xl ${i % 3 === 1 ? 'rise' : 'reveal'}`}>
                         <PaperCard className="h-full">
                             {project.coverImage ? (
-                                <div className="aspect-[16/10] overflow-clip">
-                                    <img src={project.coverImage} alt={`${project.title} screenshot`} width="1440" height="900" loading="lazy" className="h-full w-full object-cover object-top" />
+                                <div className="relative aspect-[16/10] overflow-clip">
+                                    <Img src={project.coverImage} alt={`${project.title} screenshot`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
                                 </div>
                             ) : <NoCover title={project.title} />}
                             <div className="p-5">

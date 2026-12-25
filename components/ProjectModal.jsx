@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Img from './ui/Img';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { primaryButton, secondaryButton } from './home/HeroSection';
 
@@ -44,8 +44,8 @@ const ProjectModal = ({ project, onClose }) => {
                 {images.length > 0 && (
                     <div className="flex shrink-0 flex-col bg-stone-200/60 lg:min-h-0 dark:bg-[#141413]">
                         <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:grow">
-                            <Image key={images[index]} src={images[index]} alt={`${project.title} screenshot ${index + 1} of ${images.length}`}
-                                fill sizes="(max-width: 1024px) 100vw, 680px" unoptimized={images[index].includes('res.cloudinary.com')} className="fade object-contain" />
+                            <Img key={images[index]} src={images[index]} alt={`${project.title} screenshot ${index + 1} of ${images.length}`}
+                                fill sizes="(max-width: 1024px) 100vw, 680px" className="fade object-contain" />
                             {images.length > 1 && (
                                 <>
                                     <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className={`${arrow} left-3`}><ChevronLeft size={20} aria-hidden="true" /></button>
@@ -58,7 +58,7 @@ const ProjectModal = ({ project, onClose }) => {
                                 {images.map((src, i) => (
                                     <button key={src} type="button" onClick={() => setIndex(i)} aria-label={`Show screenshot ${i + 1}`} aria-current={i === index}
                                         className={`press relative h-14 w-20 shrink-0 overflow-clip rounded-lg border-2 ${i === index ? 'border-accent-light' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                                        <Image src={src} alt="" fill sizes="80px" unoptimized={src.includes('res.cloudinary.com')} className="object-cover" />
+                                        <Img src={src} alt="" fill sizes="80px" className="object-cover" />
                                     </button>
                                 ))}
                             </div>

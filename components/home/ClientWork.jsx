@@ -1,6 +1,7 @@
 import React from 'react';
 import Section from '../ui/Section';
 import PaperCard from '../ui/PaperCard';
+import Img from '../ui/Img';
 
 // Which projects show here, and the card text, come from the database (clientWork, client).
 const ClientWork = ({ projects = [] }) => {
@@ -18,9 +19,9 @@ const ClientWork = ({ projects = [] }) => {
                 return (
                     <PaperCard key={project._id} className={`flex flex-col ${lead ? 'reveal md:col-span-2 md:grid md:grid-cols-12' : i === 2 ? 'rise' : 'reveal'}`}>
                         {project.coverImage && (
-                            <div className={`aspect-[16/10] overflow-clip ${lead ? 'md:col-span-8' : ''}`}>
-                                <img src={project.coverImage} alt={`${name} website`} width="1440" height="900" loading="lazy"
-                                    className="h-full w-full object-cover object-top" />
+                            <div className={`relative aspect-[16/10] overflow-clip ${lead ? 'md:col-span-8' : ''}`}>
+                                <Img src={project.coverImage} alt={`${name} website`} fill
+                                    sizes={lead ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 50vw'} className="object-cover object-top" />
                             </div>
                         )}
                         <div className={`flex grow flex-col gap-3 p-6 ${lead ? `${project.coverImage ? 'md:col-span-4' : 'md:col-span-12'} md:justify-center md:p-8` : ''}`}>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Globe, Camera, Coffee, MessageCircle } from 'lucide-react';
 import { INTEREST_PHOTOS } from '../../lib/images';
 import Section from '../ui/Section';
+import Img from '../ui/Img';
 
 // Each card shows its three photos from Cloudinary (see lib/images.js) on hover or tap.
 const INTERESTS = [
@@ -37,7 +38,7 @@ const AboutSection = () => {
                             <span className="font-serif text-lg font-semibold sm:text-2xl">{title}</span>
                             <span className="text-sm text-stone-600 dark:text-stone-400">{text}</span>
                             {SPOTS.map(([spot, from], i) => (
-                                <img key={spot} src={INTEREST_PHOTOS[photos][i]} alt="" loading="lazy" width="600" height="600"
+                                <Img key={spot} src={INTEREST_PHOTOS[photos][i]} alt="" width={600} height={600} sizes="128px"
                                     style={{ transitionDelay: `${i * 50}ms` }}
                                     className={`absolute border border-[#faf9f5] object-cover transition duration-300 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 dark:border-[#1f1e1d] ${spot} group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:translate-x-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 ${shown ? 'opacity-100' : `${from} opacity-0`}`} />
                             ))}
