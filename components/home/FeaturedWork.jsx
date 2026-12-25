@@ -2,11 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import Section from '../ui/Section';
 import PaperCard from '../ui/PaperCard';
-
-const PICKS = ['docx', 'kalbench', 'recap-memory-app', 'hacktime', 'logly', 'workflow-metrics'];
+import NoCover from '../ui/NoCover';
 
 const FeaturedWork = ({ projects = [] }) => {
-    const picks = PICKS.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
+    const picks = projects.filter((p) => p.showOnHome && !p.clientWork);
+    if (!picks.length) return null;
 
     return (
         <Section title="Other projects" href="/projects" linkText="All projects">
@@ -14,9 +14,11 @@ const FeaturedWork = ({ projects = [] }) => {
                 {picks.map((project, i) => (
                     <Link key={project._id} href="/projects" className={`press block rounded-xl ${i % 3 === 1 ? 'rise' : 'reveal'}`}>
                         <PaperCard className="h-full">
-                            <div className="aspect-[16/10] overflow-clip">
-                                <img src={project.coverImage} alt={`${project.title} screenshot`} width="1440" height="900" loading="lazy" className="h-full w-full object-cover object-top" />
-                            </div>
+                            {project.coverImage ? (
+                                <div className="aspect-[16/10] overflow-clip">
+                                    <img src={project.coverImage} alt={`${project.title} screenshot`} width="1440" height="900" loading="lazy" className="h-full w-full object-cover object-top" />
+                                </div>
+                            ) : <NoCover title={project.title} />}
                             <div className="p-5">
                                 <h3 className="mb-2 font-serif text-xl font-semibold">{project.title}</h3>
                                 <p className="line-clamp-2 text-sm leading-6 text-stone-600 dark:text-stone-400">{project.description}</p>

@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import HeroSection, { primaryButton } from '../components/home/HeroSection';
-import ClientWork, { CLIENTS } from '../components/home/ClientWork';
+import ClientWork from '../components/home/ClientWork';
 import ServicesSection, { SERVICES } from '../components/home/ServicesSection';
 import AboutSection from '../components/home/AboutSection';
 import FeaturedWork from '../components/home/FeaturedWork';
@@ -39,7 +39,7 @@ export default function Home({ skills, projects, experiences, socials }) {
       <Head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(socials)) }} />
       </Head>
-      <HeroSection />
+      <HeroSection hasClientWork={projects.some((p) => p.clientWork)} />
       <ClientWork projects={projects} />
       <ServicesSection />
       <FeaturedWork projects={projects} />
