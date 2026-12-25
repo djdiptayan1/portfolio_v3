@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Image from 'next/image';
+import Img from '../../components/ui/Img';
 import PaperCard from '../../components/ui/PaperCard';
 import NoCover from '../../components/ui/NoCover';
 import { fetchFromApi } from '../../lib/api';
@@ -7,14 +7,14 @@ import SEO from '../../components/SEO';
 import ProjectModal from '../../components/ProjectModal';
 import { secondaryButton } from '../../components/home/HeroSection';
 
-const FIRST = 9;
+const FIRST = 12;
 
-function ProjectCard({ project, onOpen, index }) {
+function ProjectCard({ project, onOpen, index, eager }) {
     return (
         <PaperCard className={`group flex h-full flex-col ${index % 3 === 1 ? 'rise' : 'reveal'}`}>
             {project.coverImage ? (
                 <div className="relative aspect-[16/10] overflow-clip">
-                    <Image src={project.coverImage} alt={`${project.title} screenshot`} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
+                    <Img loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} src={project.coverImage} alt={`${project.title} screenshot`} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
                 </div>
             ) : (
                 <NoCover title={project.title} />
@@ -53,7 +53,7 @@ export default function Projects({ projects }) {
                 <>
                     <h2 className="mb-6 font-serif text-3xl font-semibold">Client work</h2>
                     <div className={`${grid} mb-20`}>
-                        {clients.map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
+                        {clients.map((p, i) => <ProjectCard key={p._id} index={i} eager={i === 0} project={p} onOpen={setSelected} />)}
                     </div>
                     <h2 className="mb-6 font-serif text-3xl font-semibold">Everything else</h2>
                 </>
