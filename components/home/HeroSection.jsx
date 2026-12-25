@@ -8,7 +8,7 @@ import { whatsappUrl } from '../../lib/contact';
 export const primaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg bg-accent-light px-6 font-medium text-[#141413] hover:bg-[#e58c6d]';
 export const secondaryButton = 'press inline-flex h-12 items-center justify-center rounded-lg border border-stone-900/25 px-6 font-medium hover:border-stone-900 dark:border-white/25 dark:hover:border-white';
 
-const HeroSection = () => (
+const HeroSection = ({ hasClientWork }) => (
     // 5rem is the space Layout leaves for the navbar.
     <section className="flex min-h-[calc(100svh-5rem)] flex-col pt-10 md:pt-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
@@ -25,7 +25,7 @@ const HeroSection = () => (
                     ) : (
                         <Link href="/contact" className={primaryButton}>Start a project</Link>
                     )}
-                    <a href="#client-work" className={secondaryButton}>See client work</a>
+                    {hasClientWork && <a href="#client-work" className={secondaryButton}>See client work</a>}
                 </div>
             </div>
             <div className="relative order-first size-20 overflow-clip rounded-full lg:order-none lg:col-span-4 lg:aspect-[4/5] lg:size-auto lg:w-72 lg:justify-self-end lg:rounded-2xl">

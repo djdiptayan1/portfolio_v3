@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import PaperCard from '../../components/ui/PaperCard';
+import NoCover from '../../components/ui/NoCover';
 import { fetchFromApi } from '../../lib/api';
 import SEO from '../../components/SEO';
 import ProjectModal from '../../components/ProjectModal';
-import { CLIENTS } from '../../components/home/ClientWork';
 import { secondaryButton } from '../../components/home/HeroSection';
 
 const FIRST = 9;
@@ -17,9 +17,7 @@ function ProjectCard({ project, onOpen, index }) {
                     <Image src={project.coverImage} alt={`${project.title} screenshot`} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
                 </div>
             ) : (
-                <div aria-hidden="true" translate="no" className="flex aspect-[16/10] items-center justify-center bg-stone-100 p-6 text-center font-mono text-lg dark:bg-white/5">
-                    [ {project.title.split(' — ')[0]} ]
-                </div>
+                <NoCover title={project.title} />
             )}
             <div className="flex grow flex-col gap-2 p-5">
                 <h3 className="font-serif text-xl font-semibold">
@@ -42,20 +40,24 @@ function ProjectCard({ project, onOpen, index }) {
 export default function Projects({ projects }) {
     const [selected, setSelected] = useState(null);
     const [all, setAll] = useState(false);
-    const clients = CLIENTS.map((c) => projects.find((p) => p.slug === c.slug)).filter(Boolean);
+    const clients = projects.filter((p) => p.clientWork);
     // Projects with a screenshot first; the API order is kept within each group.
-    const others = projects.filter((p) => !clients.includes(p)).sort((a, b) => !a.coverImage - !b.coverImage);
+    const others = projects.filter((p) => !p.clientWork).sort((a, b) => !a.coverImage - !b.coverImage);
     const grid = 'grid gap-6 md:grid-cols-2 lg:grid-cols-3';
 
     return (
         <div className="pb-16 pt-12 md:pt-20">
             <SEO title="AI, Web and iOS Projects | Diptayan Jash" description="Projects by Diptayan Jash: a RAG document platform, an AI grading benchmark, iOS apps, web apps and websites, with live links and source code." />
             <h1 className="away mb-12 font-serif text-5xl font-semibold tracking-tight md:text-7xl">Projects</h1>
-            <h2 className="mb-6 font-serif text-3xl font-semibold">Client work</h2>
-            <div className={grid}>
-                {clients.map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
-            </div>
-            <h2 className="mb-6 mt-20 font-serif text-3xl font-semibold">Everything else</h2>
+            {clients.length > 0 && (
+                <>
+                    <h2 className="mb-6 font-serif text-3xl font-semibold">Client work</h2>
+                    <div className={`${grid} mb-20`}>
+                        {clients.map((p, i) => <ProjectCard key={p._id} index={i} project={p} onOpen={setSelected} />)}
+                    </div>
+                    <h2 className="mb-6 font-serif text-3xl font-semibold">Everything else</h2>
+                </>
+            )}
             <div className={grid}>
                 {/* All are in the HTML for search engines; the extra ones are only hidden. */}
                 {others.map((p, i) => (
